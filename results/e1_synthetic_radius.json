@@ -1,0 +1,399 @@
+{
+  "experiment": "e1_synthetic_radius",
+  "n_tests": 20,
+  "n_architectures": 4,
+  "n_bruteforce_directions": 512,
+  "bound_holds_all_cases": true,
+  "flipped_at_r_all_cases": true,
+  "tight_within_5pct_fraction": 0.6,
+  "tight_within_5pct_count": 12,
+  "max_abs_relerr_bf_vs_stream": 0.19554296843695182,
+  "exact_matches_bruteforce": true,
+  "per_test": [
+    {
+      "arch_idx": 0,
+      "dims": [
+        4,
+        8,
+        4,
+        1
+      ],
+      "input_idx": 0,
+      "n_relus": 12,
+      "r_streaming": 0.2626814793747542,
+      "r_bruteforce": 0.26442687267262954,
+      "binding_layer": 1,
+      "binding_unit": 2,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 0,
+      "dims": [
+        4,
+        8,
+        4,
+        1
+      ],
+      "input_idx": 1,
+      "n_relus": 12,
+      "r_streaming": 0.016175017258337584,
+      "r_bruteforce": 0.016192055263672955,
+      "binding_layer": 1,
+      "binding_unit": 1,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 0,
+      "dims": [
+        4,
+        8,
+        4,
+        1
+      ],
+      "input_idx": 2,
+      "n_relus": 12,
+      "r_streaming": 0.056862224152123296,
+      "r_bruteforce": 0.057452015826129355,
+      "binding_layer": 0,
+      "binding_unit": 6,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 0,
+      "dims": [
+        4,
+        8,
+        4,
+        1
+      ],
+      "input_idx": 3,
+      "n_relus": 12,
+      "r_streaming": 0.03163501644336986,
+      "r_bruteforce": 0.03238897581468336,
+      "binding_layer": 0,
+      "binding_unit": 5,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 0,
+      "dims": [
+        4,
+        8,
+        4,
+        1
+      ],
+      "input_idx": 4,
+      "n_relus": 12,
+      "r_streaming": 0.11569569807001691,
+      "r_bruteforce": 0.1213512355752755,
+      "binding_layer": 0,
+      "binding_unit": 3,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 1,
+      "dims": [
+        4,
+        16,
+        16,
+        1
+      ],
+      "input_idx": 0,
+      "n_relus": 32,
+      "r_streaming": 0.016177894878347757,
+      "r_bruteforce": 0.016386979405069724,
+      "binding_layer": 1,
+      "binding_unit": 10,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 1,
+      "dims": [
+        4,
+        16,
+        16,
+        1
+      ],
+      "input_idx": 1,
+      "n_relus": 32,
+      "r_streaming": 0.022976668619681152,
+      "r_bruteforce": 0.023374576558126137,
+      "binding_layer": 0,
+      "binding_unit": 9,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 1,
+      "dims": [
+        4,
+        16,
+        16,
+        1
+      ],
+      "input_idx": 2,
+      "n_relus": 32,
+      "r_streaming": 0.08563515357064533,
+      "r_bruteforce": 0.0858457569120219,
+      "binding_layer": 1,
+      "binding_unit": 4,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 1,
+      "dims": [
+        4,
+        16,
+        16,
+        1
+      ],
+      "input_idx": 3,
+      "n_relus": 32,
+      "r_streaming": 0.05211140423434457,
+      "r_bruteforce": 0.05216071971517522,
+      "binding_layer": 0,
+      "binding_unit": 7,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 1,
+      "dims": [
+        4,
+        16,
+        16,
+        1
+      ],
+      "input_idx": 4,
+      "n_relus": 32,
+      "r_streaming": 0.006980329140816042,
+      "r_bruteforce": 0.00710268592229113,
+      "binding_layer": 0,
+      "binding_unit": 13,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 2,
+      "dims": [
+        6,
+        12,
+        12,
+        6,
+        1
+      ],
+      "input_idx": 0,
+      "n_relus": 30,
+      "r_streaming": 0.0713619117010601,
+      "r_bruteforce": 0.0790960148879094,
+      "binding_layer": 2,
+      "binding_unit": 3,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": false
+    },
+    {
+      "arch_idx": 2,
+      "dims": [
+        6,
+        12,
+        12,
+        6,
+        1
+      ],
+      "input_idx": 1,
+      "n_relus": 30,
+      "r_streaming": 0.0067781086077321325,
+      "r_bruteforce": 0.007097420893842354,
+      "binding_layer": 2,
+      "binding_unit": 2,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 2,
+      "dims": [
+        6,
+        12,
+        12,
+        6,
+        1
+      ],
+      "input_idx": 2,
+      "n_relus": 30,
+      "r_streaming": 0.006284745791464887,
+      "r_bruteforce": 0.006628010960412212,
+      "binding_layer": 2,
+      "binding_unit": 4,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": false
+    },
+    {
+      "arch_idx": 2,
+      "dims": [
+        6,
+        12,
+        12,
+        6,
+        1
+      ],
+      "input_idx": 3,
+      "n_relus": 30,
+      "r_streaming": 7.655325575599545e-05,
+      "r_bruteforce": 8.80956940818578e-05,
+      "binding_layer": 2,
+      "binding_unit": 5,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": false
+    },
+    {
+      "arch_idx": 2,
+      "dims": [
+        6,
+        12,
+        12,
+        6,
+        1
+      ],
+      "input_idx": 4,
+      "n_relus": 30,
+      "r_streaming": 0.03026401383276115,
+      "r_bruteforce": 0.031536063106614165,
+      "binding_layer": 1,
+      "binding_unit": 7,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": true
+    },
+    {
+      "arch_idx": 3,
+      "dims": [
+        8,
+        32,
+        16,
+        1
+      ],
+      "input_idx": 0,
+      "n_relus": 48,
+      "r_streaming": 0.04889063720572537,
+      "r_bruteforce": 0.05800369290227536,
+      "binding_layer": 0,
+      "binding_unit": 29,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": false
+    },
+    {
+      "arch_idx": 3,
+      "dims": [
+        8,
+        32,
+        16,
+        1
+      ],
+      "input_idx": 1,
+      "n_relus": 48,
+      "r_streaming": 0.014725556398766158,
+      "r_bruteforce": 0.015926666965242475,
+      "binding_layer": 0,
+      "binding_unit": 25,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": false
+    },
+    {
+      "arch_idx": 3,
+      "dims": [
+        8,
+        32,
+        16,
+        1
+      ],
+      "input_idx": 2,
+      "n_relus": 48,
+      "r_streaming": 0.052958242966039654,
+      "r_bruteforce": 0.06019924177962821,
+      "binding_layer": 1,
+      "binding_unit": 8,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": false
+    },
+    {
+      "arch_idx": 3,
+      "dims": [
+        8,
+        32,
+        16,
+        1
+      ],
+      "input_idx": 3,
+      "n_relus": 48,
+      "r_streaming": 9.03257080581062e-06,
+      "r_bruteforce": 9.568029781803489e-06,
+      "binding_layer": 1,
+      "binding_unit": 6,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": false
+    },
+    {
+      "arch_idx": 3,
+      "dims": [
+        8,
+        32,
+        16,
+        1
+      ],
+      "input_idx": 4,
+      "n_relus": 48,
+      "r_streaming": 0.006083060192537106,
+      "r_bruteforce": 0.007561696838820353,
+      "binding_layer": 0,
+      "binding_unit": 29,
+      "x0_inside_aip": true,
+      "flipped_at_r_streaming": true,
+      "bound_holds": true,
+      "tight_within_5pct": false
+    }
+  ]
+}

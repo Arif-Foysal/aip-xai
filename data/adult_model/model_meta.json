@@ -1,0 +1,24 @@
+{
+  "explain": "Exact model artifacts used by every Adult experiment in the paper. ",
+  "provenance": "tropical-xai-phase2a Kaggle run; MLPClassifier(32,32,16), relu, max_iter=400, early_stopping=True, seed 42, on UCI Adult (Kaggle adult.csv)",
+  "test_accuracy": 0.8572849328692193,
+  "n_train": 24129,
+  "n_test_total": 6033,
+  "layer_dims": [
+    32,
+    32,
+    16,
+    1
+  ],
+  "n_features": 103,
+  "n_relus": 80,
+  "test_size": 0.20001989258006764,
+  "radii_summary": {
+    "mean": 0.008636949882808583,
+    "median": 0.005442327685449895,
+    "p10": 0.0008047689159338642,
+    "p90": 0.0199963412450784,
+    "frac_below_0.01": 0.686,
+    "frac_zero": 0.0
+  }
+}

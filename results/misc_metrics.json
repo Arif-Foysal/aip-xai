@@ -1,0 +1,41 @@
+{
+  "experiment": "misc_metrics",
+  "runtime": {
+    "streaming_ms_med": 0.05529198097065091,
+    "autograd_ms_med": 0.19500000053085387,
+    "peak_mem_bytes": 81400,
+    "grad_match_max_abs": 4.440892098500626e-16
+  },
+  "radius_stats": {
+    "adult": {
+      "median_r_scaled": 0.005447075761889644,
+      "frac_r_lt_1sigma": 1.0
+    },
+    "compas": {
+      "median_r_scaled": null,
+      "frac_r_lt_1sigma": null
+    },
+    "german": {
+      "median_r_scaled": null,
+      "frac_r_lt_1sigma": null
+    },
+    "diabetes": {
+      "median_r_scaled": null,
+      "frac_r_lt_1sigma": null
+    }
+  },
+  "budget_medians": {
+    "100": 2.7333920542224526,
+    "1000": 0.932090341865542,
+    "5000": 0.9320978113949019,
+    "10000": 0.9320939128297633
+  },
+  "budget_list": [
+    100,
+    1000,
+    5000,
+    10000
+  ],
+  "repeats": 200,
+  "budget_points": 12
+}

@@ -1,0 +1,19 @@
+# Runtime dependencies for the IEEE-Access AIP-audit experiments.
+# Pinned to the exact versions the paper's numbers were verified against
+# (Python 3.14, local CPU). See README → Environment.
+#
+#   python -m pip install -r requirements.txt
+#
+# NOTE on the sklearn pin: the bundled Adult model was trained on Kaggle with
+# scikit-learn 1.6.1 and reproduces its numbers on 1.9.1 (verified). shap 0.52.0
+# is fixed because KernelSHAP defaults (l1 feature selection, sampling) changed
+# across versions and the reported stability numbers are version-specific.
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+shap==0.52.0
+lime>=0.2.0
+joblib>=1.3
+torch>=2.0          # only used by misc_metrics.py for the autograd-baseline timing

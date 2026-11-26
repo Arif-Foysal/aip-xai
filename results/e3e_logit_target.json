@@ -1,0 +1,91 @@
+{
+ "eta": 0.9,
+ "n_points": 60,
+ "k_dirs": 5,
+ "target": "logit",
+ "datasets": {
+  "compas": {
+   "agg": {
+    "std__kshap__j3_mean": 0.95,
+    "std__kshap__j3_median": 1.0,
+    "std__kshap__sj3_mean": 0.9400462407309593,
+    "std__lime__j3_mean": 0.7416666666666667,
+    "std__lime__j3_median": 0.5,
+    "std__lime__sj3_mean": 0.8279974940682103,
+    "inaip__kshap__j3_mean": 0.39533333333333337,
+    "inaip__kshap__j3_median": 0.5,
+    "inaip__kshap__sj3_mean": 0.3143778093574742,
+    "inaip__lime__j3_mean": 0.9566666666666667,
+    "inaip__lime__j3_median": 1.0,
+    "inaip__lime__sj3_mean": 0.9371335350150326
+   },
+   "n_features": 10,
+   "n_points": 60,
+   "test_accuracy": 0.6785482825664291,
+   "logit_check_max_diff": 1.1102230246251565e-16
+  },
+  "german": {
+   "agg": {
+    "std__kshap__j3_mean": 0.4163333333333333,
+    "std__kshap__j3_median": 0.5,
+    "std__kshap__sj3_mean": 0.442460375722643,
+    "std__lime__j3_mean": 0.4426666666666667,
+    "std__lime__j3_median": 0.5,
+    "std__lime__sj3_mean": 0.5348698533869877,
+    "inaip__kshap__j3_mean": 0.08966666666666666,
+    "inaip__kshap__j3_median": 0.0,
+    "inaip__kshap__sj3_mean": 0.07584212483943667,
+    "inaip__lime__j3_mean": 0.8330000000000001,
+    "inaip__lime__j3_median": 1.0,
+    "inaip__lime__sj3_mean": 0.821815917891572
+   },
+   "n_features": 61,
+   "n_points": 60,
+   "test_accuracy": 0.724,
+   "logit_check_max_diff": 1.6653345369377348e-16
+  },
+  "diabetes": {
+   "agg": {
+    "std__kshap__j3_mean": 0.39666666666666667,
+    "std__kshap__j3_median": 0.5,
+    "std__kshap__sj3_mean": 0.44880379603715104,
+    "std__lime__j3_mean": 0.8180000000000001,
+    "std__lime__j3_median": 1.0,
+    "std__lime__sj3_mean": 0.8510094502093737,
+    "inaip__kshap__j3_mean": 0.04366666666666667,
+    "inaip__kshap__j3_median": 0.0,
+    "inaip__kshap__sj3_mean": 0.03737074309897354,
+    "inaip__lime__j3_mean": 0.8163333333333334,
+    "inaip__lime__j3_median": 1.0,
+    "inaip__lime__sj3_mean": 0.8110466037218369
+   },
+   "n_features": 106,
+   "n_points": 60,
+   "test_accuracy": 0.8885307758823991,
+   "logit_check_max_diff": 6.938893903907228e-17
+  },
+  "adult": {
+   "agg": {
+    "std__kshap__j3_mean": 0.4766666666666667,
+    "std__kshap__j3_median": 0.5,
+    "std__kshap__sj3_mean": 0.4914384034522751,
+    "std__lime__j3_mean": 0.9483333333333334,
+    "std__lime__j3_median": 1.0,
+    "std__lime__sj3_mean": 0.9450505255005271,
+    "inaip__kshap__j3_mean": 0.051333333333333335,
+    "inaip__kshap__j3_median": 0.0,
+    "inaip__kshap__sj3_mean": 0.050696924168430295,
+    "inaip__lime__j3_mean": 0.9283333333333333,
+    "inaip__lime__j3_median": 1.0,
+    "inaip__lime__sj3_mean": 0.916558639686765
+   },
+   "n_features": 104,
+   "n_points": 60,
+   "test_accuracy": 0.8508155417053441,
+   "logit_check_max_diff": 2.220446049250313e-16
+  }
+ },
+ "datasets_done": 4,
+ "experiment_complete": true,
+ "logit_gate_max": 2.220446049250313e-16
+}

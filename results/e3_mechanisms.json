@@ -1,0 +1,29 @@
+{
+  "experiment": "e3_mechanisms",
+  "config": {
+    "n_points": 60,
+    "n_dirs": 5,
+    "eta": 0.9,
+    "bg_size": 50,
+    "ks_nsamples": 100,
+    "ks_nsamples_10k": 10000,
+    "ig_steps": 50,
+    "sti_samples": 2000,
+    "random_state": 42
+  },
+  "n_points": 60,
+  "default_median": 0.04,
+  "noff_median": 0.0,
+  "b10k_jac3_median": 1.0,
+  "b10k_relerr_median": 0.89522911284087,
+  "exact_jac3_median": 0.2,
+  "exact_frac_zero": 0.31666666666666665,
+  "exact_cos_median": 0.44022935775752486,
+  "ig_ip_jac3_median": 1.0,
+  "ig_ip_relerr_median": 6.641935733482452e-16,
+  "ig_zero_jac3_median": 1.0,
+  "ig_zero_relerr_median": 0.22805671898236057,
+  "ig_zero_cos_median": 0.9801927994234341,
+  "sti_median": 1.3322676295501878e-15,
+  "sti_max": 7.105427357601002e-15
+}
