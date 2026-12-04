@@ -944,6 +944,172 @@
      "cite": "Sec. V-C logit-target control, matched probability baseline on the same points/directions: inaip lime j3_mean (COMPAS/German/Diabetes/Adult)"
     }
    ]
+  },
+  "e3d_facet": {
+   "file": "e3d_facet_magnitude.json",
+   "claims": [
+    {
+     "key": "extent.n_pairs",
+     "op": "eq",
+     "value": 500,
+     "cite": "Sec. V-C facet control: '500 (point, direction) pairs'"
+    },
+    {
+     "key": "extent.ratio_median",
+     "op": "approx",
+     "value": 20,
+     "tol": 2,
+     "cite": "Sec. V-C facet control: 'median factor of 20'"
+    },
+    {
+     "key": "extent.ratio_iqr",
+     "op": "approx",
+     "value": [10.7, 49.7],
+     "tol": [3, 8],
+     "cite": "Sec. V-C facet control: 'interquartile range 11--50'"
+    },
+    {
+     "key": "extent.ratio_max",
+     "op": "gt",
+     "value": 4000,
+     "cite": "Sec. V-C facet control: 'maximum >4e3'"
+    },
+    {
+     "key": "facet_stability.kshap_ball_mean",
+     "op": "approx",
+     "value": 0.54,
+     "tol": 0.03,
+     "cite": "Sec. V-C facet control: 'KernelSHAP mean Jaccard@3 0.54 vs. 0.53'"
+    },
+    {
+     "key": "facet_stability.kshap_facet_mean",
+     "op": "approx",
+     "value": 0.53,
+     "tol": 0.03,
+     "cite": "Sec. V-C facet control: 'KernelSHAP mean Jaccard@3 0.54 vs. 0.53'"
+    },
+    {
+     "key": "facet_stability.lime_ball_mean",
+     "op": "approx",
+     "value": 0.73,
+     "tol": 0.02,
+     "cite": "Sec. V-C facet control: 'LIME 0.73 vs. 0.73'"
+    },
+    {
+     "key": "facet_stability.lime_facet_mean",
+     "op": "approx",
+     "value": 0.73,
+     "tol": 0.02,
+     "cite": "Sec. V-C facet control: 'LIME 0.73 vs. 0.73'"
+    },
+    {
+     "key": "magnitude.ip_sj3_mean",
+     "op": "approx",
+     "value": 0.11,
+     "tol": 0.03,
+     "cite": "Sec. V-C magnitude metrics: in-polytope soft Jaccard '0.11'"
+    },
+    {
+     "key": "magnitude.std_sj3_mean",
+     "op": "approx",
+     "value": 0.43,
+     "tol": 0.04,
+     "cite": "Sec. V-C magnitude metrics: standard-cohort soft Jaccard '0.43'"
+    },
+    {
+     "key": "magnitude.ip_j3_mean",
+     "op": "approx",
+     "value": 0.11,
+     "tol": 0.03,
+     "cite": "Sec. V-C magnitude metrics: 'plain Jaccard@3 (0.11 mean)'"
+    },
+    {
+     "key": "magnitude.ip_cos_mean",
+     "op": "approx",
+     "value": 0.03,
+     "tol": 0.02,
+     "cite": "Sec. V-C magnitude metrics: 'The cosine similarity is 0.03'"
+    },
+    {
+     "key": "magnitude.ip_pert_norm_median",
+     "op": "approx",
+     "value": 9.0e-05,
+     "tol": 2.5e-05,
+     "cite": "Sec. V-C magnitude metrics: 'median norm 0.9e-4'"
+    },
+    {
+     "key": "floors.kshap_coalition_mean",
+     "op": "approx",
+     "value": 0.61,
+     "tol": 0.05,
+     "cite": "Sec. V-C floors: 'coalition-sampling floor ... mean Jaccard@3 0.61'"
+    },
+    {
+     "key": "floors.kshap_coalition_median",
+     "op": "approx",
+     "value": 0.5,
+     "tol": 0.05,
+     "cite": "Sec. V-C floors: coalition floor 'median 0.50'"
+    },
+    {
+     "key": "floors.kshap_background_mean",
+     "op": "approx",
+     "value": 0.54,
+     "tol": 0.05,
+     "cite": "Sec. V-C floors: 'background-resample floor ... mean 0.54'"
+    },
+    {
+     "key": "floors.kshap_background_median",
+     "op": "approx",
+     "value": 0.5,
+     "tol": 0.05,
+     "cite": "Sec. V-C floors: background floor 'median 0.50'"
+    },
+    {
+     "key": "floors.lime_seed_mean",
+     "op": "approx",
+     "value": 0.54,
+     "tol": 0.05,
+     "cite": "Sec. V-C floors: 'LIME self-noise floor is 0.54 mean Jaccard@3'"
+    },
+    {
+     "key": "floors.lime_seed_median",
+     "op": "approx",
+     "value": 0.5,
+     "tol": 0.05,
+     "cite": "Sec. V-C floors: LIME floor 'median 0.50'"
+    },
+    {
+     "key": "finite_diff.rel_diff_median",
+     "op": "lt",
+     "value": 2e-11,
+     "cite": "Sec. V-A finite-difference check: 'median relative difference of 6e-12'"
+    },
+    {
+     "key": "finite_diff.rel_diff_max",
+     "op": "lt",
+     "value": 2e-10,
+     "cite": "Sec. V-A finite-difference check: 'maximum 9e-11'"
+    },
+    {
+     "key": "sigmoid_curvature.grad_inf_change_max",
+     "op": "lt",
+     "value": 0.05,
+     "cite": "Remark 2 / Sec. III: '|grad p1| changes by at most 3.9%'"
+    },
+    {
+     "key": "sigmoid_curvature.p1_shift_max",
+     "op": "lt",
+     "value": 0.01,
+     "cite": "Remark 2 / Sec. III: 'shift p1 by less than 1e-2'"
+    },
+    {
+     "key": "experiment_complete",
+     "op": "eq",
+     "value": true,
+     "cite": "E3d experiment completed"
+    }
+   ]
   }
  }
 }

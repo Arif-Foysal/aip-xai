@@ -104,6 +104,7 @@ def main():
                  "e3_mechanisms": "E3 mechanism controls",
                  "e3_replication": "E3 replication (Table 8)",
                  "e3b_budget": "E3b' cross-dataset budget sweep",
+                 "e3d_facet": "E3d facet extent + magnitude metrics + floors",
                  "e3e_logit": "E3e logit-target control",
                  "e3e_prob": "E3e matched probability-target baseline",
                  "e3f_multiseed": "E3f multi-seed replication",

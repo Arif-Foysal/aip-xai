@@ -1,0 +1,57 @@
+{
+ "experiment": "e3d_facet_magnitude",
+ "pipeline": "e3c-adult-bundle",
+ "n_points": 100,
+ "k_dirs": 5,
+ "eta": 0.9,
+ "n_features": 103,
+ "extent": {
+  "n_pairs": 500,
+  "ratio_median": 20.06650333166092,
+  "ratio_iqr": [
+   10.70260872003152,
+   49.653229965813864
+  ],
+  "ratio_max": 4415.094925648709
+ },
+ "facet_stability": {
+  "kshap_ball_mean": 0.5406000000000002,
+  "kshap_facet_mean": 0.5266000000000002,
+  "lime_ball_mean": 0.7264,
+  "lime_facet_mean": 0.7285999999999999,
+  "n_records": 1000
+ },
+ "magnitude": {
+  "std_j3_mean": 0.5576000000000001,
+  "std_sj3_mean": 0.43056033339972455,
+  "std_tj3_mean": 0.5576000000000001,
+  "std_cos_mean": 0.7710976634927394,
+  "std_pert_norm_median": 0.07081671444022403,
+  "ip_j3_mean": 0.106,
+  "ip_sj3_mean": 0.10542395918716627,
+  "ip_tj3_mean": 0.09459999999999999,
+  "ip_cos_mean": 0.02782290427982513,
+  "ip_pert_norm_median": 8.965004197312605e-05
+ },
+ "floors": {
+  "n_points": 40,
+  "kshap_coalition_mean": 0.615,
+  "kshap_coalition_median": 0.5,
+  "kshap_background_mean": 0.54,
+  "kshap_background_median": 0.5,
+  "lime_seed_mean": 0.5375,
+  "lime_seed_median": 0.5
+ },
+ "finite_diff": {
+  "n_points": 100,
+  "rel_diff_median": 5.7199953612200075e-12,
+  "rel_diff_max": 8.812778095022609e-11
+ },
+ "sigmoid_curvature": {
+  "n_evals": 500,
+  "grad_inf_change_max": 0.038794447152680094,
+  "grad_inf_change_median": 0.0007501147954176136,
+  "p1_shift_max": 0.009125821813815105
+ },
+ "experiment_complete": true
+}

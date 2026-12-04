@@ -43,6 +43,7 @@ def main():
         ("e1", "e1_synthetic_radius.py"),
         ("e3_replication", "e3_replication.py"),
         ("e3b_budget", "e3b_budget_e3c.py"),
+        ("e3d_facet", "e3d_facet_magnitude.py"),
         ("e3e_logit", "e3e_logit_target_e3c.py"),
         ("e3e_prob", "e3e_prob_target_e3c.py"),
         ("e3f_multiseed", "e3f_multiseed_e3c.py"),

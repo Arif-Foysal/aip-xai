@@ -1,8 +1,8 @@
 # tropical-xai — reproducible companion (step-by-step rebuild tutorial)
 
 This directory reproduces, from a clean checkout, every number in the IEEE-Access
-manuscript *"A Benchmark Approach Using Local Explanation for Shallow Neural
-Networks"*. It is written as a **from-scratch tutorial**: the sections follow the order a
+manuscript *"A Geometric Framework for Measuring Feature-Ranking Stability of
+Local Explanation Methods in Shallow Neural Networks"*. It is written as a **from-scratch tutorial**: the sections follow the order a
 practitioner would *write* the code, each one explaining what is built, how the code
 implements it line by line, and how to check it works before moving on.
 
@@ -17,14 +17,14 @@ experiments/e2_*.py     (Step 10)    within-AIP stability + bootstrap CIs  (Adul
 experiments/e3_*.py     (Step 11)    KernelSHAP mechanism controls         (Adult)
 experiments/e3_replication.py (Step 12) two-cohort forensics on 4 datasets (Table 8)
 experiments/misc_*.py   (Step 13)    runtimes, memory, radius stats, budgets
-verify.py + paper_values.json  (Step 14)  the claim checker (72/72 PASS)
+verify.py + paper_values.json  (Step 14)  the claim checker (140/140 PASS)
 run_all.py              (Step 15)    the orchestrator
 figures/                (Step 16)    the seven figures
 ```
 
 **If you just want the check**: `pip install -r requirements.txt` then `python run_all.py`,
 then `python figures/run_all.py`, then recompile the manuscript. Expect
-`72/72 claims passed` and exit code 0. Everything below explains *why* and *how*.
+`140/140 claims passed` and exit code 0. Everything below explains *why* and *how*.
 
 ---
 
@@ -1052,7 +1052,9 @@ g_stream = ((w_last * mask_last) @ J_last).flatten()   # last-layer fold of the 
 grad_match = float(np.max(np.abs(g_stream - g_auto)))
 ```
 
-Expected: `streaming_ms_med` ≈ **0.074 ms**, `autograd_ms_med` ≈ **0.226 ms** (~3×), and
+Expected: `streaming_ms_med` of order **0.1 ms** and `autograd_ms_med` a few times
+larger (hardware-dependent; the archived run recorded 0.074/0.226 ms, a recent rerun
+0.055/0.195 ms), and
 `grad_match_max_abs ≈ 2e-16` (the two implementations agree to machine precision — the
 definitive correctness check). Memory: `tracemalloc` peak over the profiled pass ≈ **81 kB**
 (`peak_mem_bytes`).
@@ -1150,7 +1152,7 @@ python verify.py            # all experiments
 python verify.py e1 e2      # subset
 ```
 
-Prints one `[OK]`/`[FAIL]` per claim and finishes with `N/72 claims passed`. **Exit 0 =
+Prints one `[OK]`/`[FAIL]` per claim and finishes with `N/140 claims passed`. **Exit 0 =
 PASS, 2 = any FAIL.**
 
 Why 72 and not 62? `paper_values.json` encodes 62 claim *rules*; a handful of
@@ -1159,7 +1161,7 @@ runtime-ratio, flatness, l1-toggle) increment the printed total from both their 
 specialized counters. Rule inventory by experiment: e1 = 5, e2 = 12, e3_mechanisms = 11,
 e3_replication = 30 (incl. 10 diabetes + multi-dataset rules), misc_metrics = 4.
 
-**Checkpoint:** `python verify.py` → `72/72 claims passed`, exit code 0.
+**Checkpoint:** `python verify.py` → `140/140 claims passed`, exit code 0.
 
 ---
 
@@ -1224,7 +1226,7 @@ pip install -r requirements.txt
 
 # 2) everything
 python run_all.py          # ~1–2 h; --smoke for minutes-scale
-python verify.py           # expect: 72/72 claims passed, exit 0
+python verify.py           # expect: 140/140 claims passed, exit 0
 
 # 3) figures + manuscript
 python figures/run_all.py  # ALL FIGURES OK
@@ -1360,5 +1362,5 @@ notation + formulas (§2)  →  Step 1 ReLUMLP  →  Step 2 streaming_jacobian
 →  Step 16 figures  →  Step 17 clean-machine reproduction
 ```
 
-Each step's checkpoint doubles as its unit test; if `verify.py` passes 72/72, every step
+Each step's checkpoint doubles as its unit test; if `verify.py` passes 140/140, every step
 was internally consistent and the manuscript numbers are reproduced from source.
