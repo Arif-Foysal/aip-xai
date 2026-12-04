@@ -1,7 +1,7 @@
+*.log
+*.pyc
+.DS_Store
+.obsidian/workspace.json
 .venv/
 __pycache__/
-*.pyc
-*.log
 results_shipped/
-.obsidian/workspace.json
-.DS_Store
