@@ -4,3 +4,4 @@ __pycache__/
 *.log
 results_shipped/
 .obsidian/workspace.json
+.DS_Store
