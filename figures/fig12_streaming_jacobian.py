@@ -55,15 +55,15 @@ _TEMPLATE = r"""\documentclass[tikz,border=3pt]{standalone}
   \node[ibx] (X0) {$x_0$\\[0.5pt]{\scriptsize\itshape\color{black!55}input}};
   \node[ac, right=7mm of X0] (A1) {$(a^{(1)},D^{(1)})$\\[0.5pt]{\scriptsize\itshape\color{black!55}activations, ReLU masks}};
   \node[el,  right=4mm of A1] (EA) {$\cdots$};
-  \node[ac,  right=8mm of EA] (AL) {$(a^{(L)},D^{(L)})$\\[0.5pt]{\scriptsize\itshape\color{black!55}activations, ReLU masks}};
-  \node[rd,  right=9mm of AL] (R) {$r(x_0)=\min_i|a_i|/\|w_i\|$\\[0.5pt]{\scriptsize\itshape\color{black!55}nearest AIP wall}};
+  \node[ac,  right=8mm of EA] (AL) {$(a^{(L-1)},D^{(L-1)})$\\[0.5pt]{\scriptsize\itshape\color{black!55}hidden activations, ReLU masks}};
+  \node[rd,  right=9mm of AL] (R) {$r(x_0)=\min_i|a_i|/\|w_i\|_*$\\[0.5pt]{\scriptsize\itshape\color{black!55}nearest AIP wall}};
 
   % ---- Jacobian-recurrence row ----
-  \node[ibx, below=14mm of X0] (J0) {$J^{(0)}=W^{(0)}$\\[0.5pt]{\scriptsize\itshape\color{black!55}input Jacobian}};
+  \node[ibx, below=14mm of X0] (J0) {$J^{(1)}=W^{(1)}$\\[0.5pt]{\scriptsize\itshape\color{black!55}input Jacobian}};
   \node[jc,  right=7mm of J0] (J1) {$J^{(1)}$\\[0.5pt]{\scriptsize\itshape\color{black!55}layer-1 Jacobian}};
   \node[el,  right=4mm of J1] (EJ) {$\cdots$};
-  \node[jc,  right=8mm of EJ] (JL) {$J^{(L)}$\\[0.5pt]{\scriptsize\itshape\color{black!55}layer-$L$ Jacobian}};
-  \node[mn,  right=9mm of JL] (M) {$O(W\cdot n)$\\[0.5pt]{\scriptsize\itshape\color{black!55}streaming memory}};
+  \node[jc,  right=8mm of EJ] (JL) {$J^{(L)}$\\[0.5pt]{\scriptsize\itshape\color{black!55}output-layer Jacobian}};
+  \node[mn,  right=9mm of JL] (M) {$O(w_{\max}n)$\\[0.5pt]{\scriptsize\itshape\color{black!55}streaming memory}};
 
   % ---- row titles ----
   \node[anchor=south west, font=\scriptsize\itshape, text=black!70] at
@@ -71,7 +71,7 @@ _TEMPLATE = r"""\documentclass[tikz,border=3pt]{standalone}
       {1. Forward pass: pre-activations $a$ and ReLU masks $D$ at every layer};
   \node[anchor=north west, font=\scriptsize\itshape, text=black!70] at
       ([yshift=-4mm]J0.south west)
-      {2. Jacobian recurrence: $J^{(k)}=W^{(k)}D^{(k)}J^{(k-1)}$ for {$k=1,\dots,L$}};
+      {2. Jacobian recurrence: $J^{(\ell+1)}=W^{(\ell+1)}D^{(\ell)}J^{(\ell)}$ for {$\ell=1,\dots,L-1$}};
 
   % ---- solid arrows ----
   \draw[->, thick] (X0) -- (A1);
@@ -90,7 +90,7 @@ _TEMPLATE = r"""\documentclass[tikz,border=3pt]{standalone}
   % ---- measured runtime caption (from results/misc_metrics.json) ----
   \node[anchor=north west, font=\scriptsize, text=black!55] at
       ([yshift=-10.5mm]J0.south west)
-      {streaming __DT__\,ms \;|\, autograd __AT__\,ms \;|\, peak working set
+      {profiling run: streaming __DT__\,ms \;|\, autograd __AT__\,ms \;|\, peak working set
        __KB__\,kB \;|\, matches one autograd pass to __GM__};
 
 \end{tikzpicture}
