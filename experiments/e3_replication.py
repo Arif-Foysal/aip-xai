@@ -425,9 +425,13 @@ def main():
 
     net, X_test, y_test, radii_full, test_indices = load_adult_bundle()
     adult_meta = json.loads((ADULT_DIR / "model_meta.json").read_text())
+    # sigma_bar = mean per-feature std of the preprocessed matrix (~0.207), the same
+    # convention as the other datasets; reproduces Table 5's Adult column
+    # (median 0.028, p95 0.124). radii_full spans the full 6,033-input test split.
+    sigma_bar_adult = float(np.mean(np.std(X_test, axis=0)))
     outputs["adult"] = ReplRunner("adult", net, ReLULogitProba(net).predict_proba,
                                   X_test, y_test, radii_full, test_indices,
-                                  sigma_bar=1.0,
+                                  sigma_bar=sigma_bar_adult,
                                   test_accuracy=float(adult_meta["test_accuracy"])).run()
 
     net_c, mlp_c, X_c, y_c, Xtrain_c, acc_c = train_compas()

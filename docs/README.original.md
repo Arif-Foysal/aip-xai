@@ -17,14 +17,14 @@ experiments/e2_*.py     (Step 10)    within-AIP stability + bootstrap CIs  (Adul
 experiments/e3_*.py     (Step 11)    KernelSHAP mechanism controls         (Adult)
 experiments/e3_replication.py (Step 12) two-cohort forensics on 4 datasets (Table 8)
 experiments/misc_*.py   (Step 13)    runtimes, memory, radius stats, budgets
-verify.py + paper_values.json  (Step 14)  the claim checker (140/140 PASS)
+verify.py + paper_values.json  (Step 14)  the claim checker (147/147 PASS)
 run_all.py              (Step 15)    the orchestrator
 figures/                (Step 16)    the seven figures
 ```
 
 **If you just want the check**: `pip install -r requirements.txt` then `python run_all.py`,
 then `python figures/run_all.py`, then recompile the manuscript. Expect
-`140/140 claims passed` and exit code 0. Everything below explains *why* and *how*.
+`147/147 claims passed` and exit code 0. Everything below explains *why* and *how*.
 
 ---
 
@@ -1152,7 +1152,7 @@ python verify.py            # all experiments
 python verify.py e1 e2      # subset
 ```
 
-Prints one `[OK]`/`[FAIL]` per claim and finishes with `N/140 claims passed`. **Exit 0 =
+Prints one `[OK]`/`[FAIL]` per claim and finishes with `N/147 claims passed`. **Exit 0 =
 PASS, 2 = any FAIL.**
 
 Why 72 and not 62? `paper_values.json` encodes 62 claim *rules*; a handful of
@@ -1161,7 +1161,7 @@ runtime-ratio, flatness, l1-toggle) increment the printed total from both their 
 specialized counters. Rule inventory by experiment: e1 = 5, e2 = 12, e3_mechanisms = 11,
 e3_replication = 30 (incl. 10 diabetes + multi-dataset rules), misc_metrics = 4.
 
-**Checkpoint:** `python verify.py` → `140/140 claims passed`, exit code 0.
+**Checkpoint:** `python verify.py` → `147/147 claims passed`, exit code 0.
 
 ---
 
@@ -1226,7 +1226,7 @@ pip install -r requirements.txt
 
 # 2) everything
 python run_all.py          # ~1–2 h; --smoke for minutes-scale
-python verify.py           # expect: 140/140 claims passed, exit 0
+python verify.py           # expect: 147/147 claims passed, exit 0
 
 # 3) figures + manuscript
 python figures/run_all.py  # ALL FIGURES OK
@@ -1362,5 +1362,5 @@ notation + formulas (§2)  →  Step 1 ReLUMLP  →  Step 2 streaming_jacobian
 →  Step 16 figures  →  Step 17 clean-machine reproduction
 ```
 
-Each step's checkpoint doubles as its unit test; if `verify.py` passes 140/140, every step
+Each step's checkpoint doubles as its unit test; if `verify.py` passes 147/147, every step
 was internally consistent and the manuscript numbers are reproduced from source.

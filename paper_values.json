@@ -1110,6 +1110,39 @@
      "cite": "E3d experiment completed"
     }
    ]
+  },
+  "table5_radius_full": {
+   "file": "../data/adult_model/radii.json",
+   "claims": [
+    {
+     "radius_scale_full": {"attr": "n", "op": "eq", "value": 6027},
+     "cite": "Table 5: '6027 of the 6033 Adult test inputs (six fall below the floor)'"
+    },
+    {
+     "radius_scale_full": {"attr": "n_total", "op": "eq", "value": 6033},
+     "cite": "Table 5 caption: Adult test inputs"
+    },
+    {
+     "radius_scale_full": {"attr": "median", "op": "approx", "value": 0.028, "tol": 0.002},
+     "cite": "Table 5 Adult median r/sigma = 0.028"
+    },
+    {
+     "radius_scale_full": {"attr": "p25", "op": "approx", "value": 0.012, "tol": 0.002},
+     "cite": "Table 5 Adult 25th percentile = 0.012"
+    },
+    {
+     "radius_scale_full": {"attr": "p75", "op": "approx", "value": 0.058, "tol": 0.003},
+     "cite": "Table 5 Adult 75th percentile = 0.058"
+    },
+    {
+     "radius_scale_full": {"attr": "p95", "op": "approx", "value": 0.124, "tol": 0.003},
+     "cite": "Table 5 Adult 95th percentile = 0.124"
+    },
+    {
+     "radius_scale_full": {"attr": "frac_lt_1", "op": "approx", "value": 1.0, "tol": 0.001},
+     "cite": "Table 5 Adult fraction < 1 sigma = 1.000"
+    }
+   ]
   }
  }
 }

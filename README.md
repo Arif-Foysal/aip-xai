@@ -24,7 +24,7 @@ The paper's two headline findings, both reproduced by this package:
    below the certified escape radius — and confining their sampling regions to
    the AIP removes most of that instability.
 
-`verify.py` re-derives **140 manuscript claims** from freshly executed
+`verify.py` re-derives **147 manuscript claims** from freshly executed
 experiments — every number in the paper is checked against a rerun, and
 `python verify.py` alone re-checks the archived results in seconds.
 
@@ -34,7 +34,7 @@ experiments — every number in the paper is checked against a rerun, and
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python run_all.py            # full suite, then verify.py: expect "140/140 claims passed"
+python run_all.py            # full suite, then verify.py: expect "147/147 claims passed"
 python verify.py             # re-check claims against existing results/*.json
 ```
 
@@ -76,7 +76,7 @@ perturbations or checking containment (`np.all(signs * (W @ x + b) >= 0)`).
 ## Claim verification without a full rerun
 
 The archived `results/*.json` produced by the paper's executed experimental runs ship with
-the repository, so `python verify.py` alone re-checks all 140 claims in
+the repository, so `python verify.py` alone re-checks all 147 claims in
 seconds. Delete `results/` (or run the experiments) to regenerate everything
 from scratch.
 
@@ -89,6 +89,8 @@ experiments/
   e1_synthetic_radius.py E1  radius vs. brute-force oracle (20 nets)
   e2_adult_stability.py  E2  within-AIP stability + bootstrap CIs (Adult)
   e3_mechanisms.py       E3a/b  KernelSHAP definition-vs-estimator controls
+  adult_radii_full.py    escape radii for the full Adult test split (Table 5
+                         Adult column; sigma_bar = mean per-feature std)
   e3_replication.py      E3c  two-cohort protocol, 4 datasets (Table 6)
   e3b_budget_e3c.py      E3b' cross-dataset KernelSHAP budget sweep
   e3d_facet_magnitude.py E3d  polytope extent (t(u)), facet sampling,

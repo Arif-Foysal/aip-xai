@@ -41,6 +41,7 @@ def main():
 
     steps = [
         ("e1", "e1_synthetic_radius.py"),
+        ("table5_radius_full", "adult_radii_full.py"),
         ("e3_replication", "e3_replication.py"),
         ("e3b_budget", "e3b_budget_e3c.py"),
         ("e3d_facet", "e3d_facet_magnitude.py"),

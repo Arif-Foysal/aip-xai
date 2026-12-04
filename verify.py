@@ -108,7 +108,8 @@ def main():
                  "e3e_logit": "E3e logit-target control",
                  "e3e_prob": "E3e matched probability-target baseline",
                  "e3f_multiseed": "E3f multi-seed replication",
-                 "misc_metrics": "runtimes + memory"}[exp]
+                 "misc_metrics": "runtimes + memory",
+                 "table5_radius_full": "Table 5 Adult radii (full test split)"}[exp]
         print(f"\n== {title}")
         if "file" in cs:
             got = load(cs["file"])
@@ -249,6 +250,32 @@ def main():
                 print(f"  [{'OK' if ok else 'FAIL'}]   {rc['dataset']} {rc['attr']} "
                       f"= {v:.4f} {'<' if rc['op']=='lt' else '>'} {rc['value']}  "
                       f"({claim.get('cite','')})")
+                continue
+            if "radius_scale_full" in claim:
+                # Table 5 statistics recomputed from the full-test-set radii
+                # artifact (data/adult_model/radii.json, n=6033).
+                rc = claim["radius_scale_full"]
+                doc = json.loads((ROOT / "data" / "adult_model" / "radii.json").read_text())
+                radii = np.asarray(doc["radii"])
+                sb = doc["sigma_bar"]
+                r = radii[radii >= 1e-5] / sb
+                stats = {"n": len(r), "n_total": len(radii),
+                         "median": float(np.median(r)),
+                         "p25": float(np.percentile(r, 25)),
+                         "p75": float(np.percentile(r, 75)),
+                         "p95": float(np.percentile(r, 95)),
+                         "frac_lt_1": float(np.mean(r < 1.0))}
+                v = stats[rc["attr"]]
+                if rc["op"] == "approx":
+                    ok = abs(v - rc["value"]) <= rc.get("tol", 0)
+                elif rc["op"] == "eq":
+                    ok = v == rc["value"]
+                else:
+                    ok = (v < rc["value"]) if rc["op"] == "lt" else (v > rc["value"])
+                total += 1
+                fails += (not ok)
+                print(f"  [{'OK' if ok else 'FAIL'}]   table5.adult.{rc['attr']} = {v:.4f} "
+                      f"{rc['op']} {rc['value']}  ({claim.get('cite','')})")
                 continue
             if "runtime.autograd_ratio" in claim["key"]:
                 t = got["runtime"]["autograd_ms_med"] / got["runtime"]["streaming_ms_med"]
