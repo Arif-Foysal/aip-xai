@@ -592,16 +592,16 @@
    ]
   },
   "e3e_logit": {
-   "file": "e3e_logit_target.json",
+   "file": "e3e_logit_target_e3c.json",
    "claims": [
     {
      "key": "std.kshap.j3_mean",
      "op": "approx",
      "value": [
-      0.95,
-      0.42,
-      0.4,
-      0.48
+      0.96,
+      0.8,
+      0.43,
+      0.5
      ],
      "tol": [
       0.05,
@@ -609,15 +609,15 @@
       0.05,
       0.05
      ],
-     "cite": "Sec. V-C logit-target control: standard-cohort KernelSHAP mean Jaccard@3 (COMPAS/German/Diabetes/Adult)"
+     "cite": "Sec. V-C logit-target control on the E3c models: std kshap j3_mean (COMPAS/German/Diabetes/Adult)"
     },
     {
      "key": "inaip.kshap.j3_mean",
      "op": "approx",
      "value": [
-      0.4,
-      0.09,
-      0.04,
+      0.39,
+      0.19,
+      0.05,
       0.05
      ],
      "tol": [
@@ -626,16 +626,16 @@
       0.05,
       0.05
      ],
-     "cite": "Sec. V-C logit-target control: AIP-contained-cohort KernelSHAP mean Jaccard@3 (COMPAS/German/Diabetes/Adult)"
+     "cite": "Sec. V-C logit-target control on the E3c models: inaip kshap j3_mean (COMPAS/German/Diabetes/Adult)"
     },
     {
      "key": "std.lime.j3_mean",
      "op": "approx",
      "value": [
       0.74,
-      0.44,
+      1.0,
       0.82,
-      0.95
+      0.84
      ],
      "tol": [
       0.05,
@@ -643,16 +643,16 @@
       0.05,
       0.05
      ],
-     "cite": "Sec. V-C logit-target control: standard-cohort LIME mean Jaccard@3 (COMPAS/German/Diabetes/Adult)"
+     "cite": "Sec. V-C logit-target control on the E3c models: std lime j3_mean (COMPAS/German/Diabetes/Adult)"
     },
     {
      "key": "inaip.lime.j3_mean",
      "op": "approx",
      "value": [
       0.96,
-      0.83,
-      0.82,
-      0.93
+      0.86,
+      0.87,
+      0.83
      ],
      "tol": [
       0.05,
@@ -660,13 +660,13 @@
       0.05,
       0.05
      ],
-     "cite": "Sec. V-C logit-target control: AIP-contained-cohort LIME mean Jaccard@3 (COMPAS/German/Diabetes/Adult)"
+     "cite": "Sec. V-C logit-target control on the E3c models: inaip lime j3_mean (COMPAS/German/Diabetes/Adult)"
     },
     {
      "key": "datasets_done",
      "op": "eq",
      "value": 4,
-     "cite": "E3e covers all four archived models"
+     "cite": "E3e covers all four E3c models"
     },
     {
      "key": "logit_gate_max",
@@ -677,16 +677,16 @@
    ]
   },
   "e3f_multiseed": {
-   "file": "e3f_multiseed.json",
+   "file": "e3f_multiseed_e3c.json",
    "claims": [
     {
      "key": "across.std__kshap__j3_mean",
      "op": "approx",
      "value": [
-      0.95,
-      0.36,
-      0.46,
-      0.5
+      0.96,
+      0.79,
+      0.42,
+      0.54
      ],
      "tol": [
       0.05,
@@ -694,34 +694,16 @@
       0.05,
       0.05
      ],
-     "iqr": [
-      [
-       0.92,
-       0.96
-      ],
-      [
-       0.31,
-       0.37
-      ],
-      [
-       0.45,
-       0.47
-      ],
-      [
-       0.47,
-       0.51
-      ]
-     ],
-     "cite": "Sec. V-C stability-across-retrained-models: standard KernelSHAP across-seed median (COMPAS/German/Diabetes/Adult)"
+     "cite": "Sec. V-C stability-across-retrained-models (E3c pipeline): std__kshap__j3_mean across-seed median (COMPAS/German/Diabetes/Adult)"
     },
     {
      "key": "across.std__lime__j3_mean",
      "op": "approx",
      "value": [
       0.76,
-      0.7,
-      0.72,
-      0.68
+      1.0,
+      0.75,
+      0.66
      ],
      "tol": [
       0.05,
@@ -729,33 +711,15 @@
       0.05,
       0.05
      ],
-     "iqr": [
-      [
-       0.76,
-       0.9
-      ],
-      [
-       0.45,
-       0.74
-      ],
-      [
-       0.62,
-       0.81
-      ],
-      [
-       0.65,
-       0.78
-      ]
-     ],
-     "cite": "Sec. V-C stability-across-retrained-models: standard LIME across-seed median (COMPAS/German/Diabetes/Adult)"
+     "cite": "Sec. V-C stability-across-retrained-models (E3c pipeline): std__lime__j3_mean across-seed median (COMPAS/German/Diabetes/Adult)"
     },
     {
      "key": "across.inaip__kshap__j3_mean",
      "op": "approx",
      "value": [
       0.39,
+      0.18,
       0.06,
-      0.04,
       0.12
      ],
      "tol": [
@@ -764,34 +728,16 @@
       0.05,
       0.05
      ],
-     "iqr": [
-      [
-       0.38,
-       0.39
-      ],
-      [
-       0.06,
-       0.07
-      ],
-      [
-       0.04,
-       0.07
-      ],
-      [
-       0.11,
-       0.13
-      ]
-     ],
-     "cite": "Sec. V-C stability-across-retrained-models: AIP-contained KernelSHAP across-seed median (COMPAS/German/Diabetes/Adult)"
+     "cite": "Sec. V-C stability-across-retrained-models (E3c pipeline): inaip__kshap__j3_mean across-seed median (COMPAS/German/Diabetes/Adult)"
     },
     {
      "key": "across.inaip__lime__j3_mean",
      "op": "approx",
      "value": [
       0.95,
-      0.84,
-      0.84,
-      0.91
+      0.88,
+      0.85,
+      0.82
      ],
      "tol": [
       0.05,
@@ -799,37 +745,203 @@
       0.05,
       0.05
      ],
-     "iqr": [
-      [
-       0.95,
-       0.97
-      ],
-      [
-       0.83,
-       0.85
-      ],
-      [
-       0.83,
-       0.88
-      ],
-      [
-       0.89,
-       0.93
-      ]
-     ],
-     "cite": "Sec. V-C stability-across-retrained-models: AIP-contained LIME across-seed median (COMPAS/German/Diabetes/Adult)"
-    },
-    {
-     "key": "seed42_reproduces_acc",
-     "op": "eq",
-     "value": true,
-     "cite": "Sec. V-C: the seed-42 run reproduces the archived models test accuracies exactly"
+     "cite": "Sec. V-C stability-across-retrained-models (E3c pipeline): inaip__lime__j3_mean across-seed median (COMPAS/German/Diabetes/Adult)"
     },
     {
      "key": "n_seeds",
      "op": "eq",
      "value": 5,
      "cite": "Sec. V-C: seeds 42-46"
+    }
+   ]
+  },
+  "e3b_budget": {
+   "file": "e3b_budget_e3c.json",
+   "claims": [
+    {
+     "key": "datasets.compas.budgets.100.j3_mean",
+     "op": "approx",
+     "value": 0.93,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: compas standard-cohort KernelSHAP mean Jaccard@3 at 100 coalitions"
+    },
+    {
+     "key": "datasets.compas.budgets.500.j3_mean",
+     "op": "approx",
+     "value": 0.97,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: compas standard-cohort KernelSHAP mean Jaccard@3 at 500 coalitions"
+    },
+    {
+     "key": "datasets.compas.budgets.2000.j3_mean",
+     "op": "approx",
+     "value": 0.98,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: compas standard-cohort KernelSHAP mean Jaccard@3 at 2000 coalitions"
+    },
+    {
+     "key": "datasets.german.budgets.100.j3_mean",
+     "op": "approx",
+     "value": 0.83,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: german standard-cohort KernelSHAP mean Jaccard@3 at 100 coalitions"
+    },
+    {
+     "key": "datasets.german.budgets.500.j3_mean",
+     "op": "approx",
+     "value": 0.96,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: german standard-cohort KernelSHAP mean Jaccard@3 at 500 coalitions"
+    },
+    {
+     "key": "datasets.german.budgets.2000.j3_mean",
+     "op": "approx",
+     "value": 0.97,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: german standard-cohort KernelSHAP mean Jaccard@3 at 2000 coalitions"
+    },
+    {
+     "key": "datasets.diabetes.budgets.100.j3_mean",
+     "op": "approx",
+     "value": 0.41,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: diabetes standard-cohort KernelSHAP mean Jaccard@3 at 100 coalitions"
+    },
+    {
+     "key": "datasets.diabetes.budgets.500.j3_mean",
+     "op": "approx",
+     "value": 0.75,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: diabetes standard-cohort KernelSHAP mean Jaccard@3 at 500 coalitions"
+    },
+    {
+     "key": "datasets.diabetes.budgets.2000.j3_mean",
+     "op": "approx",
+     "value": 0.87,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: diabetes standard-cohort KernelSHAP mean Jaccard@3 at 2000 coalitions"
+    },
+    {
+     "key": "datasets.adult.budgets.100.j3_mean",
+     "op": "approx",
+     "value": 0.58,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: adult standard-cohort KernelSHAP mean Jaccard@3 at 100 coalitions"
+    },
+    {
+     "key": "datasets.adult.budgets.500.j3_mean",
+     "op": "approx",
+     "value": 0.88,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: adult standard-cohort KernelSHAP mean Jaccard@3 at 500 coalitions"
+    },
+    {
+     "key": "datasets.adult.budgets.2000.j3_mean",
+     "op": "approx",
+     "value": 0.91,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: adult standard-cohort KernelSHAP mean Jaccard@3 at 2000 coalitions"
+    },
+    {
+     "key": "datasets.compas.budgets.2000.self_noise_mean",
+     "op": "approx",
+     "value": 1.0,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: compas coalition-sampling self-noise floor at 2,000 coalitions"
+    },
+    {
+     "key": "datasets.german.budgets.2000.self_noise_mean",
+     "op": "approx",
+     "value": 0.96,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: german coalition-sampling self-noise floor at 2,000 coalitions"
+    },
+    {
+     "key": "datasets.diabetes.budgets.2000.self_noise_mean",
+     "op": "approx",
+     "value": 0.84,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: diabetes coalition-sampling self-noise floor at 2,000 coalitions"
+    },
+    {
+     "key": "datasets.adult.budgets.2000.self_noise_mean",
+     "op": "approx",
+     "value": 0.93,
+     "tol": 0.03,
+     "cite": "Sec. V-C budget sweep: adult coalition-sampling self-noise floor at 2,000 coalitions"
+    }
+   ]
+  },
+  "e3e_prob": {
+   "file": "e3e_prob_target_e3c.json",
+   "claims": [
+    {
+     "key": "std.kshap.j3_mean",
+     "op": "approx",
+     "value": [
+      0.95,
+      0.82,
+      0.45,
+      0.54
+     ],
+     "tol": [
+      0.02,
+      0.02,
+      0.02,
+      0.02
+     ],
+     "cite": "Sec. V-C logit-target control, matched probability baseline on the same points/directions: std kshap j3_mean (COMPAS/German/Diabetes/Adult)"
+    },
+    {
+     "key": "inaip.kshap.j3_mean",
+     "op": "approx",
+     "value": [
+      0.39,
+      0.18,
+      0.06,
+      0.1
+     ],
+     "tol": [
+      0.02,
+      0.02,
+      0.02,
+      0.02
+     ],
+     "cite": "Sec. V-C logit-target control, matched probability baseline on the same points/directions: inaip kshap j3_mean (COMPAS/German/Diabetes/Adult)"
+    },
+    {
+     "key": "std.lime.j3_mean",
+     "op": "approx",
+     "value": [
+      0.74,
+      1.0,
+      0.71,
+      0.76
+     ],
+     "tol": [
+      0.02,
+      0.02,
+      0.02,
+      0.02
+     ],
+     "cite": "Sec. V-C logit-target control, matched probability baseline on the same points/directions: std lime j3_mean (COMPAS/German/Diabetes/Adult)"
+    },
+    {
+     "key": "inaip.lime.j3_mean",
+     "op": "approx",
+     "value": [
+      0.96,
+      0.87,
+      0.87,
+      0.83
+     ],
+     "tol": [
+      0.02,
+      0.02,
+      0.02,
+      0.02
+     ],
+     "cite": "Sec. V-C logit-target control, matched probability baseline on the same points/directions: inaip lime j3_mean (COMPAS/German/Diabetes/Adult)"
     }
    ]
   }

@@ -1,7 +1,7 @@
 # Attribute Invariance Polytope (AIP) - A Benchmark for Analyzing Local Explanation Stability Under Perturbations Where the Logit-Gradient is Constant
 
-This repository contains the source code for the IEEE Access manuscript **"A Benchmark Approach Using
-Local Explanation for Shallow Neural Networks"**
+This repository contains the source code for the IEEE Access manuscript **"A Geometric Framework for
+Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks"**
 
 For every trained ReLU network and every input, the method computes
 
@@ -24,7 +24,7 @@ The paper's two headline findings, both reproduced by this package:
    below the certified escape radius — and confining their sampling regions to
    the AIP removes most of that instability.
 
-`verify.py` re-derives **94 manuscript claims** from freshly executed
+`verify.py` re-derives **116 manuscript claims** from freshly executed
 experiments — every number in the paper is checked against a rerun, and
 `python verify.py` alone re-checks the archived results in seconds.
 
@@ -34,7 +34,7 @@ experiments — every number in the paper is checked against a rerun, and
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python run_all.py            # full suite, then verify.py: expect "94/94 claims passed"
+python run_all.py            # full suite, then verify.py: expect "116/116 claims passed"
 python verify.py             # re-check claims against existing results/*.json
 ```
 
@@ -42,7 +42,7 @@ Individual experiments can be run and verified separately, e.g.
 
 ```bash
 python experiments/e1_synthetic_radius.py && python verify.py e1
-python experiments/e3f_multiseed.py && python verify.py e3f_multiseed
+python experiments/e3f_multiseed_e3c.py && python verify.py e3f_multiseed
 ```
 
 `SMOKE=1 python run_all.py` runs a minutes-fast smoke configuration for
@@ -75,7 +75,7 @@ perturbations or checking containment (`np.all(signs * (W @ x + b) >= 0)`).
 ## Claim verification without a full rerun
 
 The archived `results/*.json` produced by the paper's executed experimental runs ship with
-the repository, so `python verify.py` alone re-checks all 94 claims in
+the repository, so `python verify.py` alone re-checks all 116 claims in
 seconds. Delete `results/` (or run the experiments) to regenerate everything
 from scratch.
 
@@ -88,9 +88,12 @@ experiments/
   e1_synthetic_radius.py E1  radius vs. brute-force oracle (20 nets)
   e2_adult_stability.py  E2  within-AIP stability + bootstrap CIs (Adult)
   e3_mechanisms.py       E3a/b  KernelSHAP definition-vs-estimator controls
-  e3_replication.py      E3c  two-cohort protocol, 4 datasets (Table 8)
-  e3e_logit_target.py    E3e  logit-target control (rules out the sigmoid)
-  e3f_multiseed.py       E3f  5-seed replication (stability across retraining)
+  e3_replication.py      E3c  two-cohort protocol, 4 datasets (Table 6)
+  e3b_budget_e3c.py      E3b' cross-dataset KernelSHAP budget sweep
+  e3e_logit_target_e3c.py E3e logit-target control (rules out the sigmoid)
+  e3e_prob_target_e3c.py E3e  matched probability-target baseline
+  e3f_multiseed_e3c.py   E3f  5-seed replication (stability across retraining)
+  e3e_logit_utils.py     shared metrics/logit explainers for E3e
   misc_metrics.py        runtimes, memory, radius scale, coalition budgets
 verify.py                claim checker: every assertion cites its manuscript location
 paper_values.json        the claims with expected values and tolerances
@@ -104,9 +107,9 @@ docs/README.original.md  step-by-step rebuild tutorial (from the pre-release pac
 
 ## Running the experiments
 
-`run_all.py` executes, in dependency order: E1 → E3c replication → E3e logit
-target → E3f multi-seed → E3a/b mechanisms → E2 → runtimes/ budgets, then
-`verify.py`. Each experiment writes JSON to `results/`; `verify.py` resolves
+`run_all.py` executes, in dependency order: E1 → E3c replication → E3b'
+budget sweep → E3e logit target → E3e matched probability baseline → E3f
+multi-seed → E3a/b mechanisms → E2 → runtimes/ budgets, then `verify.py`. Each experiment writes JSON to `results/`; `verify.py` resolves
 every claim against those files and exits 0 only when all pass.
 
 ## Citation
@@ -115,7 +118,7 @@ If you use this code for your research, please cite the manuscript:
 
 ```bibtex
 @article{nayem2026benchmark,
-  title   = {A Benchmark Approach Using Local Explanation for Shallow Neural Networks},
+  title   = {A Geometric Framework for Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks},
   author  = {Nayem, Md. Arif Faysal and Ahmmed, Suman and Ohidujjaman},
   journal = {IEEE Access},
   year    = {2026},

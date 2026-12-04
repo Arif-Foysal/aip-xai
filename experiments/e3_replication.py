@@ -11,9 +11,11 @@ fresh with the deterministic package spec. German Credit uses the Kaggle CSV
 variant of the UCI set (26 model-input features) and Diabetes uses the 20k-row
 phase-4 preparation (96 model-input features) — the shipped results/
 e3_replication_*.json were produced by exactly these preparations, and
-verify.py checks reproduce them. The 5-seed and logit-target controls (E3f/
-E3e) run on the paper's Table-7 artifact models instead; see
-e3f_multiseed.py / e3e_logit_target.py for that provenance.
+verify.py checks reproduce them. The 5-seed, logit-target, matched
+probability-target, and budget controls (E3f/E3e/E3e-baseline/E3b') rerun on
+the same E3c loaders, splits, and model family; see
+e3f_multiseed_e3c.py / e3e_logit_target_e3c.py / e3e_prob_target_e3c.py /
+e3b_budget_e3c.py for that provenance.
 
 For each dataset: same model-family MLP, N=80 working test points, 5
 directions, eta in {0.1, 0.5, 0.9}. Two explainer cohorts:

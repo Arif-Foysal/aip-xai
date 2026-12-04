@@ -103,7 +103,9 @@ def main():
         title = {"e1": "E1 synthetic radius", "e2": "E2 Adult stability + CIs",
                  "e3_mechanisms": "E3 mechanism controls",
                  "e3_replication": "E3 replication (Table 8)",
+                 "e3b_budget": "E3b' cross-dataset budget sweep",
                  "e3e_logit": "E3e logit-target control",
+                 "e3e_prob": "E3e matched probability-target baseline",
                  "e3f_multiseed": "E3f multi-seed replication",
                  "misc_metrics": "runtimes + memory"}[exp]
         print(f"\n== {title}")

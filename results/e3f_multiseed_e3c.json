@@ -1,0 +1,1298 @@
+{
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "eta": 0.9,
+ "n_points": 40,
+ "k_dirs": 5,
+ "kshap": {
+  "background": 50,
+  "nsamples": 100
+ },
+ "lime_nsamples": 500,
+ "pipeline": "e3c",
+ "datasets": {
+  "compas": {
+   "per_seed": [
+    {
+     "dataset": "compas",
+     "seed": 42,
+     "test_acc": 0.6785482825664291,
+     "balanced_acc": 0.6717980900501709,
+     "auc": 0.7151479889292017,
+     "n_features": 10,
+     "n_work": 40,
+     "r_median": 0.030003947366063145,
+     "agg": {
+      "std__kshap__j3_mean": 0.9159999999999999,
+      "std__kshap__j3_median": 1.0,
+      "std__kshap__sj3_mean": 0.9185585629932678,
+      "std__lime__j3_mean": 0.76,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.8400237972677843,
+      "inaip__kshap__j3_mean": 0.38600000000000007,
+      "inaip__kshap__j3_median": 0.5,
+      "inaip__kshap__sj3_mean": 0.2829879672422735,
+      "inaip__lime__j3_mean": 0.99,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.9669652544121057,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "compas",
+     "seed": 43,
+     "test_acc": 0.6876215165262476,
+     "balanced_acc": 0.6797683533712071,
+     "auc": 0.7262865399012842,
+     "n_features": 10,
+     "n_work": 40,
+     "r_median": 0.029632432981862383,
+     "agg": {
+      "std__kshap__j3_mean": 0.975,
+      "std__kshap__j3_median": 1.0,
+      "std__kshap__sj3_mean": 0.9626533832560399,
+      "std__lime__j3_mean": 0.753,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.8682620633688815,
+      "inaip__kshap__j3_mean": 0.398,
+      "inaip__kshap__j3_median": 0.5,
+      "inaip__kshap__sj3_mean": 0.2850948210144723,
+      "inaip__lime__j3_mean": 0.9525,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.9486641633398607,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "compas",
+     "seed": 44,
+     "test_acc": 0.662346079066753,
+     "balanced_acc": 0.6549335853735379,
+     "auc": 0.7168197878661613,
+     "n_features": 10,
+     "n_work": 40,
+     "r_median": 0.0182176380054452,
+     "agg": {
+      "std__kshap__j3_mean": 0.9575,
+      "std__kshap__j3_median": 1.0,
+      "std__kshap__sj3_mean": 0.952878169425837,
+      "std__lime__j3_mean": 0.9804999999999999,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.9387515168868865,
+      "inaip__kshap__j3_mean": 0.39250000000000007,
+      "inaip__kshap__j3_median": 0.2,
+      "inaip__kshap__sj3_mean": 0.287466352223074,
+      "inaip__lime__j3_mean": 0.9725,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.9553988147752218,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "compas",
+     "seed": 45,
+     "test_acc": 0.6558651976668827,
+     "balanced_acc": 0.6480465190334395,
+     "auc": 0.6979980758220949,
+     "n_features": 10,
+     "n_work": 40,
+     "r_median": 0.03479238792791399,
+     "agg": {
+      "std__kshap__j3_mean": 0.975,
+      "std__kshap__j3_median": 1.0,
+      "std__kshap__sj3_mean": 0.9681234078300781,
+      "std__lime__j3_mean": 0.763,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.8119510150497132,
+      "inaip__kshap__j3_mean": 0.4065000000000001,
+      "inaip__kshap__j3_median": 0.5,
+      "inaip__kshap__sj3_mean": 0.30115861636155583,
+      "inaip__lime__j3_mean": 0.9025,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.9058520952063676,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "compas",
+     "seed": 46,
+     "test_acc": 0.6461438755670771,
+     "balanced_acc": 0.6339488670047528,
+     "auc": 0.6800664654410196,
+     "n_features": 10,
+     "n_work": 40,
+     "r_median": 0.014293031232592318,
+     "agg": {
+      "std__kshap__j3_mean": 0.93,
+      "std__kshap__j3_median": 1.0,
+      "std__kshap__sj3_mean": 0.9302525982184932,
+      "std__lime__j3_mean": 0.895,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.8915837392073277,
+      "inaip__kshap__j3_mean": 0.38,
+      "inaip__kshap__j3_median": 0.5,
+      "inaip__kshap__sj3_mean": 0.2740571821837805,
+      "inaip__lime__j3_mean": 0.95,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.9353527015438395,
+      "grad__j3_mean": 1.0
+     }
+    }
+   ],
+   "across_seeds": {
+    "std__kshap__j3_mean": {
+     "per_seed": [
+      0.9159999999999999,
+      0.975,
+      0.9575,
+      0.975,
+      0.93
+     ],
+     "median": 0.9575,
+     "iqr": [
+      0.93,
+      0.975
+     ]
+    },
+    "std__kshap__j3_median": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    },
+    "std__kshap__sj3_mean": {
+     "per_seed": [
+      0.9185585629932678,
+      0.9626533832560399,
+      0.952878169425837,
+      0.9681234078300781,
+      0.9302525982184932
+     ],
+     "median": 0.952878169425837,
+     "iqr": [
+      0.9302525982184932,
+      0.9626533832560399
+     ]
+    },
+    "std__lime__j3_mean": {
+     "per_seed": [
+      0.76,
+      0.753,
+      0.9804999999999999,
+      0.763,
+      0.895
+     ],
+     "median": 0.763,
+     "iqr": [
+      0.76,
+      0.895
+     ]
+    },
+    "std__lime__j3_median": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    },
+    "std__lime__sj3_mean": {
+     "per_seed": [
+      0.8400237972677843,
+      0.8682620633688815,
+      0.9387515168868865,
+      0.8119510150497132,
+      0.8915837392073277
+     ],
+     "median": 0.8682620633688815,
+     "iqr": [
+      0.8400237972677843,
+      0.8915837392073277
+     ]
+    },
+    "inaip__kshap__j3_mean": {
+     "per_seed": [
+      0.38600000000000007,
+      0.398,
+      0.39250000000000007,
+      0.4065000000000001,
+      0.38
+     ],
+     "median": 0.39250000000000007,
+     "iqr": [
+      0.38600000000000007,
+      0.398
+     ]
+    },
+    "inaip__kshap__j3_median": {
+     "per_seed": [
+      0.5,
+      0.5,
+      0.2,
+      0.5,
+      0.5
+     ],
+     "median": 0.5,
+     "iqr": [
+      0.5,
+      0.5
+     ]
+    },
+    "inaip__kshap__sj3_mean": {
+     "per_seed": [
+      0.2829879672422735,
+      0.2850948210144723,
+      0.287466352223074,
+      0.30115861636155583,
+      0.2740571821837805
+     ],
+     "median": 0.2850948210144723,
+     "iqr": [
+      0.2829879672422735,
+      0.287466352223074
+     ]
+    },
+    "inaip__lime__j3_mean": {
+     "per_seed": [
+      0.99,
+      0.9525,
+      0.9725,
+      0.9025,
+      0.95
+     ],
+     "median": 0.9525,
+     "iqr": [
+      0.95,
+      0.9725
+     ]
+    },
+    "inaip__lime__j3_median": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    },
+    "inaip__lime__sj3_mean": {
+     "per_seed": [
+      0.9669652544121057,
+      0.9486641633398607,
+      0.9553988147752218,
+      0.9058520952063676,
+      0.9353527015438395
+     ],
+     "median": 0.9486641633398607,
+     "iqr": [
+      0.9353527015438395,
+      0.9553988147752218
+     ]
+    },
+    "grad__j3_mean": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "n_features": 10,
+   "acc_median": 0.662346079066753,
+   "acc_iqr": [
+    0.6558651976668827,
+    0.6785482825664291
+   ]
+  },
+  "german": {
+   "per_seed": [
+    {
+     "dataset": "german",
+     "seed": 42,
+     "test_acc": 0.704,
+     "balanced_acc": 0.5219047619047619,
+     "auc": 0.7052952380952381,
+     "n_features": 26,
+     "n_work": 40,
+     "r_median": 0.024620059332297377,
+     "agg": {
+      "std__kshap__j3_mean": 0.8155,
+      "std__kshap__j3_median": 1.0,
+      "std__kshap__sj3_mean": 0.7973725315590042,
+      "std__lime__j3_mean": 1.0,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.9536029574159636,
+      "inaip__kshap__j3_mean": 0.1605,
+      "inaip__kshap__j3_median": 0.2,
+      "inaip__kshap__sj3_mean": 0.13308821688468753,
+      "inaip__lime__j3_mean": 0.9209999999999999,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.903693309151056,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "german",
+     "seed": 43,
+     "test_acc": 0.716,
+     "balanced_acc": 0.5761904761904761,
+     "auc": 0.6339047619047619,
+     "n_features": 26,
+     "n_work": 40,
+     "r_median": 0.023581284198035506,
+     "agg": {
+      "std__kshap__j3_mean": 0.7425,
+      "std__kshap__j3_median": 1.0,
+      "std__kshap__sj3_mean": 0.7138368155866561,
+      "std__lime__j3_mean": 0.846,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.805204643261379,
+      "inaip__kshap__j3_mean": 0.165,
+      "inaip__kshap__j3_median": 0.2,
+      "inaip__kshap__sj3_mean": 0.13941977052066842,
+      "inaip__lime__j3_mean": 0.8345,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8265664960831403,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "german",
+     "seed": 44,
+     "test_acc": 0.712,
+     "balanced_acc": 0.5428571428571429,
+     "auc": 0.5352380952380953,
+     "n_features": 26,
+     "n_work": 40,
+     "r_median": 0.016334088833614625,
+     "agg": {
+      "std__kshap__j3_mean": 0.7044999999999999,
+      "std__kshap__j3_median": 0.5,
+      "std__kshap__sj3_mean": 0.7140542322552779,
+      "std__lime__j3_mean": 1.0,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.948690663091036,
+      "inaip__kshap__j3_mean": 0.1855,
+      "inaip__kshap__j3_median": 0.2,
+      "inaip__kshap__sj3_mean": 0.15508847552321453,
+      "inaip__lime__j3_mean": 0.8975,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8789964698997285,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "german",
+     "seed": 45,
+     "test_acc": 0.704,
+     "balanced_acc": 0.5295238095238095,
+     "auc": 0.6540952380952382,
+     "n_features": 26,
+     "n_work": 40,
+     "r_median": 0.019858417991500864,
+     "agg": {
+      "std__kshap__j3_mean": 0.7959999999999999,
+      "std__kshap__j3_median": 1.0,
+      "std__kshap__sj3_mean": 0.7566786574614659,
+      "std__lime__j3_mean": 0.9975,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.9529165117349524,
+      "inaip__kshap__j3_mean": 0.17900000000000002,
+      "inaip__kshap__j3_median": 0.2,
+      "inaip__kshap__sj3_mean": 0.15050650963919057,
+      "inaip__lime__j3_mean": 0.8795000000000001,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8663169654402758,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "german",
+     "seed": 46,
+     "test_acc": 0.684,
+     "balanced_acc": 0.5380952380952381,
+     "auc": 0.6172190476190476,
+     "n_features": 26,
+     "n_work": 40,
+     "r_median": 0.030091120662272076,
+     "agg": {
+      "std__kshap__j3_mean": 0.7945,
+      "std__kshap__j3_median": 1.0,
+      "std__kshap__sj3_mean": 0.7741989220428437,
+      "std__lime__j3_mean": 0.9975,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.9580087185897844,
+      "inaip__kshap__j3_mean": 0.19399999999999998,
+      "inaip__kshap__j3_median": 0.2,
+      "inaip__kshap__sj3_mean": 0.1635803244733868,
+      "inaip__lime__j3_mean": 0.8625,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8588009036370974,
+      "grad__j3_mean": 1.0
+     }
+    }
+   ],
+   "across_seeds": {
+    "std__kshap__j3_mean": {
+     "per_seed": [
+      0.8155,
+      0.7425,
+      0.7044999999999999,
+      0.7959999999999999,
+      0.7945
+     ],
+     "median": 0.7945,
+     "iqr": [
+      0.7425,
+      0.7959999999999999
+     ]
+    },
+    "std__kshap__j3_median": {
+     "per_seed": [
+      1.0,
+      1.0,
+      0.5,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    },
+    "std__kshap__sj3_mean": {
+     "per_seed": [
+      0.7973725315590042,
+      0.7138368155866561,
+      0.7140542322552779,
+      0.7566786574614659,
+      0.7741989220428437
+     ],
+     "median": 0.7566786574614659,
+     "iqr": [
+      0.7140542322552779,
+      0.7741989220428437
+     ]
+    },
+    "std__lime__j3_mean": {
+     "per_seed": [
+      1.0,
+      0.846,
+      1.0,
+      0.9975,
+      0.9975
+     ],
+     "median": 0.9975,
+     "iqr": [
+      0.9975,
+      1.0
+     ]
+    },
+    "std__lime__j3_median": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    },
+    "std__lime__sj3_mean": {
+     "per_seed": [
+      0.9536029574159636,
+      0.805204643261379,
+      0.948690663091036,
+      0.9529165117349524,
+      0.9580087185897844
+     ],
+     "median": 0.9529165117349524,
+     "iqr": [
+      0.948690663091036,
+      0.9536029574159636
+     ]
+    },
+    "inaip__kshap__j3_mean": {
+     "per_seed": [
+      0.1605,
+      0.165,
+      0.1855,
+      0.17900000000000002,
+      0.19399999999999998
+     ],
+     "median": 0.17900000000000002,
+     "iqr": [
+      0.165,
+      0.1855
+     ]
+    },
+    "inaip__kshap__j3_median": {
+     "per_seed": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "median": 0.2,
+     "iqr": [
+      0.2,
+      0.2
+     ]
+    },
+    "inaip__kshap__sj3_mean": {
+     "per_seed": [
+      0.13308821688468753,
+      0.13941977052066842,
+      0.15508847552321453,
+      0.15050650963919057,
+      0.1635803244733868
+     ],
+     "median": 0.15050650963919057,
+     "iqr": [
+      0.13941977052066842,
+      0.15508847552321453
+     ]
+    },
+    "inaip__lime__j3_mean": {
+     "per_seed": [
+      0.9209999999999999,
+      0.8345,
+      0.8975,
+      0.8795000000000001,
+      0.8625
+     ],
+     "median": 0.8795000000000001,
+     "iqr": [
+      0.8625,
+      0.8975
+     ]
+    },
+    "inaip__lime__j3_median": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    },
+    "inaip__lime__sj3_mean": {
+     "per_seed": [
+      0.903693309151056,
+      0.8265664960831403,
+      0.8789964698997285,
+      0.8663169654402758,
+      0.8588009036370974
+     ],
+     "median": 0.8663169654402758,
+     "iqr": [
+      0.8588009036370974,
+      0.8789964698997285
+     ]
+    },
+    "grad__j3_mean": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "n_features": 26,
+   "acc_median": 0.704,
+   "acc_iqr": [
+    0.704,
+    0.712
+   ]
+  },
+  "diabetes": {
+   "per_seed": [
+    {
+     "dataset": "diabetes",
+     "seed": 42,
+     "test_acc": 0.8892,
+     "balanced_acc": 0.5057324077731514,
+     "auc": 0.6429884445279059,
+     "n_features": 96,
+     "n_work": 40,
+     "r_median": 0.03193081120366756,
+     "agg": {
+      "std__kshap__j3_mean": 0.45050000000000007,
+      "std__kshap__j3_median": 0.5,
+      "std__kshap__sj3_mean": 0.4749497121596303,
+      "std__lime__j3_mean": 0.7535,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.7680534972949775,
+      "inaip__kshap__j3_mean": 0.0635,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.030525514949065444,
+      "inaip__lime__j3_mean": 0.845,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8357989592560929,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "diabetes",
+     "seed": 43,
+     "test_acc": 0.8886,
+     "balanced_acc": 0.5006742580732894,
+     "auc": 0.5818911927163939,
+     "n_features": 99,
+     "n_work": 40,
+     "r_median": 0.025890871505708703,
+     "agg": {
+      "std__kshap__j3_mean": 0.332,
+      "std__kshap__j3_median": 0.2,
+      "std__kshap__sj3_mean": 0.38415892363740783,
+      "std__lime__j3_mean": 0.9325,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.9059687654415367,
+      "inaip__kshap__j3_mean": 0.033499999999999995,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.023511312216933113,
+      "inaip__lime__j3_mean": 0.848,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8335315755273549,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "diabetes",
+     "seed": 44,
+     "test_acc": 0.8888,
+     "balanced_acc": 0.5,
+     "auc": 0.5148696974013949,
+     "n_features": 99,
+     "n_work": 40,
+     "r_median": 0.03604330972375411,
+     "agg": {
+      "std__kshap__j3_mean": 0.35350000000000004,
+      "std__kshap__j3_median": 0.2,
+      "std__kshap__sj3_mean": 0.37356612713577286,
+      "std__lime__j3_mean": 0.6635,
+      "std__lime__j3_median": 0.5,
+      "std__lime__sj3_mean": 0.6693965850977491,
+      "inaip__kshap__j3_mean": 0.04050000000000001,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.03623095607224324,
+      "inaip__lime__j3_mean": 0.8355,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8259997384077699,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "diabetes",
+     "seed": 45,
+     "test_acc": 0.8888,
+     "balanced_acc": 0.5087489610065821,
+     "auc": 0.6619247754622587,
+     "n_features": 99,
+     "n_work": 40,
+     "r_median": 0.025012919311372474,
+     "agg": {
+      "std__kshap__j3_mean": 0.418,
+      "std__kshap__j3_median": 0.5,
+      "std__kshap__sj3_mean": 0.4832499835582152,
+      "std__lime__j3_mean": 0.7325,
+      "std__lime__j3_median": 0.5,
+      "std__lime__sj3_mean": 0.7522614109745795,
+      "inaip__kshap__j3_mean": 0.08899999999999998,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.052387502795417845,
+      "inaip__lime__j3_mean": 0.9475,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.9286773401821344,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "diabetes",
+     "seed": 46,
+     "test_acc": 0.891,
+     "balanced_acc": 0.5123422518063433,
+     "auc": 0.6626298969067999,
+     "n_features": 98,
+     "n_work": 40,
+     "r_median": 0.04696190272345613,
+     "agg": {
+      "std__kshap__j3_mean": 0.48050000000000004,
+      "std__kshap__j3_median": 0.5,
+      "std__kshap__sj3_mean": 0.5399522135657483,
+      "std__lime__j3_mean": 0.8545,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.8546371514608794,
+      "inaip__kshap__j3_mean": 0.0625,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.05971325061241342,
+      "inaip__lime__j3_mean": 0.865,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8642862341080221,
+      "grad__j3_mean": 1.0
+     }
+    }
+   ],
+   "across_seeds": {
+    "std__kshap__j3_mean": {
+     "per_seed": [
+      0.45050000000000007,
+      0.332,
+      0.35350000000000004,
+      0.418,
+      0.48050000000000004
+     ],
+     "median": 0.418,
+     "iqr": [
+      0.35350000000000004,
+      0.45050000000000007
+     ]
+    },
+    "std__kshap__j3_median": {
+     "per_seed": [
+      0.5,
+      0.2,
+      0.2,
+      0.5,
+      0.5
+     ],
+     "median": 0.5,
+     "iqr": [
+      0.2,
+      0.5
+     ]
+    },
+    "std__kshap__sj3_mean": {
+     "per_seed": [
+      0.4749497121596303,
+      0.38415892363740783,
+      0.37356612713577286,
+      0.4832499835582152,
+      0.5399522135657483
+     ],
+     "median": 0.4749497121596303,
+     "iqr": [
+      0.38415892363740783,
+      0.4832499835582152
+     ]
+    },
+    "std__lime__j3_mean": {
+     "per_seed": [
+      0.7535,
+      0.9325,
+      0.6635,
+      0.7325,
+      0.8545
+     ],
+     "median": 0.7535,
+     "iqr": [
+      0.7325,
+      0.8545
+     ]
+    },
+    "std__lime__j3_median": {
+     "per_seed": [
+      1.0,
+      1.0,
+      0.5,
+      0.5,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      0.5,
+      1.0
+     ]
+    },
+    "std__lime__sj3_mean": {
+     "per_seed": [
+      0.7680534972949775,
+      0.9059687654415367,
+      0.6693965850977491,
+      0.7522614109745795,
+      0.8546371514608794
+     ],
+     "median": 0.7680534972949775,
+     "iqr": [
+      0.7522614109745795,
+      0.8546371514608794
+     ]
+    },
+    "inaip__kshap__j3_mean": {
+     "per_seed": [
+      0.0635,
+      0.033499999999999995,
+      0.04050000000000001,
+      0.08899999999999998,
+      0.0625
+     ],
+     "median": 0.0625,
+     "iqr": [
+      0.04050000000000001,
+      0.0635
+     ]
+    },
+    "inaip__kshap__j3_median": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "iqr": [
+      0.0,
+      0.0
+     ]
+    },
+    "inaip__kshap__sj3_mean": {
+     "per_seed": [
+      0.030525514949065444,
+      0.023511312216933113,
+      0.03623095607224324,
+      0.052387502795417845,
+      0.05971325061241342
+     ],
+     "median": 0.03623095607224324,
+     "iqr": [
+      0.030525514949065444,
+      0.052387502795417845
+     ]
+    },
+    "inaip__lime__j3_mean": {
+     "per_seed": [
+      0.845,
+      0.848,
+      0.8355,
+      0.9475,
+      0.865
+     ],
+     "median": 0.848,
+     "iqr": [
+      0.845,
+      0.865
+     ]
+    },
+    "inaip__lime__j3_median": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    },
+    "inaip__lime__sj3_mean": {
+     "per_seed": [
+      0.8357989592560929,
+      0.8335315755273549,
+      0.8259997384077699,
+      0.9286773401821344,
+      0.8642862341080221
+     ],
+     "median": 0.8357989592560929,
+     "iqr": [
+      0.8335315755273549,
+      0.8642862341080221
+     ]
+    },
+    "grad__j3_mean": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "n_features": 96,
+   "acc_median": 0.8888,
+   "acc_iqr": [
+    0.8888,
+    0.8892
+   ]
+  },
+  "adult": {
+   "per_seed": [
+    {
+     "dataset": "adult",
+     "seed": 42,
+     "test_acc": 0.8488314271506713,
+     "balanced_acc": 0.7742932912814547,
+     "auc": 0.9076428956197885,
+     "n_features": 104,
+     "n_work": 40,
+     "r_median": 0.003804712932724794,
+     "agg": {
+      "std__kshap__j3_mean": 0.5505,
+      "std__kshap__j3_median": 0.5,
+      "std__kshap__sj3_mean": 0.5586899644226255,
+      "std__lime__j3_mean": 0.6575,
+      "std__lime__j3_median": 0.5,
+      "std__lime__sj3_mean": 0.7436120567228014,
+      "inaip__kshap__j3_mean": 0.12300000000000001,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.03470660138246479,
+      "inaip__lime__j3_mean": 0.802,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.7904616947809288,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "adult",
+     "seed": 43,
+     "test_acc": 0.8476711420520471,
+     "balanced_acc": 0.7764138362122041,
+     "auc": 0.9104752847744242,
+     "n_features": 104,
+     "n_work": 40,
+     "r_median": 0.00421454231268166,
+     "agg": {
+      "std__kshap__j3_mean": 0.5315000000000001,
+      "std__kshap__j3_median": 0.5,
+      "std__kshap__sj3_mean": 0.54590022936865,
+      "std__lime__j3_mean": 0.67,
+      "std__lime__j3_median": 0.5,
+      "std__lime__sj3_mean": 0.8011082283923462,
+      "inaip__kshap__j3_mean": 0.10949999999999999,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.04966721093436236,
+      "inaip__lime__j3_mean": 0.855,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8391514384005896,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "adult",
+     "seed": 44,
+     "test_acc": 0.8489971821647605,
+     "balanced_acc": 0.7870883403898165,
+     "auc": 0.9030745734150978,
+     "n_features": 103,
+     "n_work": 40,
+     "r_median": 0.0031015914209559,
+     "agg": {
+      "std__kshap__j3_mean": 0.5375,
+      "std__kshap__j3_median": 0.5,
+      "std__kshap__sj3_mean": 0.5661612999143181,
+      "std__lime__j3_mean": 0.6515000000000001,
+      "std__lime__j3_median": 0.5,
+      "std__lime__sj3_mean": 0.7484596923763271,
+      "inaip__kshap__j3_mean": 0.142,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.03041476607794731,
+      "inaip__lime__j3_mean": 0.821,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8158746556095489,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "adult",
+     "seed": 45,
+     "test_acc": 0.8559588927565058,
+     "balanced_acc": 0.7870497689977698,
+     "auc": 0.913531167594976,
+     "n_features": 104,
+     "n_work": 40,
+     "r_median": 0.004275327548331038,
+     "agg": {
+      "std__kshap__j3_mean": 0.5215000000000001,
+      "std__kshap__j3_median": 0.5,
+      "std__kshap__sj3_mean": 0.4958958201955649,
+      "std__lime__j3_mean": 0.44250000000000006,
+      "std__lime__j3_median": 0.5,
+      "std__lime__sj3_mean": 0.6618547515163735,
+      "inaip__kshap__j3_mean": 0.10149999999999998,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.02915465834105094,
+      "inaip__lime__j3_mean": 0.87,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8641247779304496,
+      "grad__j3_mean": 1.0
+     }
+    },
+    {
+     "dataset": "adult",
+     "seed": 46,
+     "test_acc": 0.8531410575169899,
+     "balanced_acc": 0.7878442662046132,
+     "auc": 0.9108223538335262,
+     "n_features": 104,
+     "n_work": 40,
+     "r_median": 0.0034189333394761836,
+     "agg": {
+      "std__kshap__j3_mean": 0.608,
+      "std__kshap__j3_median": 0.5,
+      "std__kshap__sj3_mean": 0.5921533341152524,
+      "std__lime__j3_mean": 0.7625,
+      "std__lime__j3_median": 1.0,
+      "std__lime__sj3_mean": 0.8196556597955794,
+      "inaip__kshap__j3_mean": 0.1545,
+      "inaip__kshap__j3_median": 0.0,
+      "inaip__kshap__sj3_mean": 0.031563411584083476,
+      "inaip__lime__j3_mean": 0.8240000000000001,
+      "inaip__lime__j3_median": 1.0,
+      "inaip__lime__sj3_mean": 0.8142390231084528,
+      "grad__j3_mean": 1.0
+     }
+    }
+   ],
+   "across_seeds": {
+    "std__kshap__j3_mean": {
+     "per_seed": [
+      0.5505,
+      0.5315000000000001,
+      0.5375,
+      0.5215000000000001,
+      0.608
+     ],
+     "median": 0.5375,
+     "iqr": [
+      0.5315000000000001,
+      0.5505
+     ]
+    },
+    "std__kshap__j3_median": {
+     "per_seed": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "median": 0.5,
+     "iqr": [
+      0.5,
+      0.5
+     ]
+    },
+    "std__kshap__sj3_mean": {
+     "per_seed": [
+      0.5586899644226255,
+      0.54590022936865,
+      0.5661612999143181,
+      0.4958958201955649,
+      0.5921533341152524
+     ],
+     "median": 0.5586899644226255,
+     "iqr": [
+      0.54590022936865,
+      0.5661612999143181
+     ]
+    },
+    "std__lime__j3_mean": {
+     "per_seed": [
+      0.6575,
+      0.67,
+      0.6515000000000001,
+      0.44250000000000006,
+      0.7625
+     ],
+     "median": 0.6575,
+     "iqr": [
+      0.6515000000000001,
+      0.67
+     ]
+    },
+    "std__lime__j3_median": {
+     "per_seed": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.0
+     ],
+     "median": 0.5,
+     "iqr": [
+      0.5,
+      0.5
+     ]
+    },
+    "std__lime__sj3_mean": {
+     "per_seed": [
+      0.7436120567228014,
+      0.8011082283923462,
+      0.7484596923763271,
+      0.6618547515163735,
+      0.8196556597955794
+     ],
+     "median": 0.7484596923763271,
+     "iqr": [
+      0.7436120567228014,
+      0.8011082283923462
+     ]
+    },
+    "inaip__kshap__j3_mean": {
+     "per_seed": [
+      0.12300000000000001,
+      0.10949999999999999,
+      0.142,
+      0.10149999999999998,
+      0.1545
+     ],
+     "median": 0.12300000000000001,
+     "iqr": [
+      0.10949999999999999,
+      0.142
+     ]
+    },
+    "inaip__kshap__j3_median": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "iqr": [
+      0.0,
+      0.0
+     ]
+    },
+    "inaip__kshap__sj3_mean": {
+     "per_seed": [
+      0.03470660138246479,
+      0.04966721093436236,
+      0.03041476607794731,
+      0.02915465834105094,
+      0.031563411584083476
+     ],
+     "median": 0.031563411584083476,
+     "iqr": [
+      0.03041476607794731,
+      0.03470660138246479
+     ]
+    },
+    "inaip__lime__j3_mean": {
+     "per_seed": [
+      0.802,
+      0.855,
+      0.821,
+      0.87,
+      0.8240000000000001
+     ],
+     "median": 0.8240000000000001,
+     "iqr": [
+      0.821,
+      0.855
+     ]
+    },
+    "inaip__lime__j3_median": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    },
+    "inaip__lime__sj3_mean": {
+     "per_seed": [
+      0.7904616947809288,
+      0.8391514384005896,
+      0.8158746556095489,
+      0.8641247779304496,
+      0.8142390231084528
+     ],
+     "median": 0.8158746556095489,
+     "iqr": [
+      0.8142390231084528,
+      0.8391514384005896
+     ]
+    },
+    "grad__j3_mean": {
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "median": 1.0,
+     "iqr": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "n_features": 104,
+   "acc_median": 0.8489971821647605,
+   "acc_iqr": [
+    0.8488314271506713,
+    0.8531410575169899
+   ]
+  }
+ },
+ "n_seeds": 5,
+ "experiment_complete": true
+}

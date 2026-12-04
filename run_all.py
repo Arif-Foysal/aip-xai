@@ -6,7 +6,7 @@ One-command reproducible pipeline. From code/:
     python run_all.py --smoke    # reduced smoke configuration (minutes)
 
 Runs the experiments in dependency order (e1 first -- no dependencies; then
-the three E3 datasets, then E2, then misc), then verify.py against
+the E3 replication and controls, then E2, then misc), then verify.py against
 paper_values.json. Returns 0 when every claim passes.
 """
 from __future__ import annotations
@@ -42,6 +42,10 @@ def main():
     steps = [
         ("e1", "e1_synthetic_radius.py"),
         ("e3_replication", "e3_replication.py"),
+        ("e3b_budget", "e3b_budget_e3c.py"),
+        ("e3e_logit", "e3e_logit_target_e3c.py"),
+        ("e3e_prob", "e3e_prob_target_e3c.py"),
+        ("e3f_multiseed", "e3f_multiseed_e3c.py"),
         ("e3_mechanisms", "e3_mechanisms.py"),
         ("e2", "e2_adult_stability.py"),
         ("misc", "misc_metrics.py"),

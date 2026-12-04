@@ -1,30 +1,19 @@
 #!/usr/bin/env python
-"""Experiment E3f — multi-seed replication (manuscript §V, "Stability across
-retrained models").
+"""Experiment E3f (E3c pipeline) — multi-seed replication.
 
-Motivation: the paper's headline cohorts use one trained model per dataset,
-so the natural question is whether the conclusions survive retraining. This
-experiment retrains each dataset's MLP over five independent runs (seeds
-42-46, identical architecture/preprocessing/split spec) and repeats the
-two-cohort protocol per seed, reporting the across-seed median and IQR.
+Re-runs the five-seed control on the SAME preprocessing/split specification as
+the canonical E3c replication:
 
-Paper numbers (median [IQR] of mean Jaccard@3 across seeds):
-  std KernelSHAP   0.95 [0.92-0.96] / 0.36 [0.31-0.37] /
-                   0.46 [0.45-0.47] / 0.50 [0.47-0.51]
-  in-AIP KernelSHAP 0.39 [0.38-0.39] / 0.06 [0.06-0.07] /
-                   0.04 [0.04-0.07] / 0.12 [0.11-0.13]
-  std LIME         0.76 [0.76-0.90] / 0.70 [0.45-0.74] /
-                   0.72 [0.63-0.81] / 0.68 [0.65-0.78]
-  in-AIP LIME      0.95 [0.95-0.97] / 0.84 [0.83-0.86] /
-                   0.84 [0.83-0.88] / 0.91 [0.89-0.93]
-  (order: COMPAS, German Credit, Diabetes, Adult)
-Every qualitative conclusion holds at every seed; the seed-42 run reproduces
-the archived models' test accuracies exactly.
+  * Adult   : UCI adult.data, 80/20 stratified split, (32,32,16) MLP, max_iter 400
+  * COMPAS  : data/raw/compas.csv (score_factor dropped), 75/25, (16,16), 800
+  * German  : data/raw/german.csv (Kaggle variant), 75/25, (16,16), 800
+  * Diabetes: 20k-row E3c subsample (rng 42, fixed across seeds), 75/25, (16,16), 800
 
-This is the compute-heaviest experiment in the package (4 datasets x 5 seeds
-x 40 points x (2 cohorts x 2 methods) x 6 explainer calls).
+For each dataset the split seed and the MLP initialization seed both equal the
+run seed (42-46). Preprocessing is fit on the training split only. The output
+format mirrors e3f_multiseed.py so the manuscript table can be rebuilt directly.
 
-Outputs: results/e3f_multiseed.json
+Outputs: results/e3f_multiseed_e3c.json
 """
 from __future__ import annotations
 
@@ -50,11 +39,8 @@ RESULTS_DIR = ROOT / "results"
 RESULTS_DIR.mkdir(exist_ok=True)
 RAW = ROOT / "data" / "raw"
 
-# Protocol knobs — the revision determinism spec, plus the seed dimension.
 SEEDS = [42, 43, 44, 45, 46]
-MAX_ITER = 800
-TEST_SIZE = 0.25
-N_POINTS = 40            # per (dataset, seed)
+N_POINTS = 40
 K_DIRS = 5
 ETA = 0.9
 KSHAP_BACKGROUND = 50
@@ -62,79 +48,88 @@ KSHAP_NSAMPLES = 100
 LIME_NSAMPLES = 500
 INAIP_FRAC = 0.95
 RADIUS_FLOOR = 1e-5
-RANDOM_STATE = 42        # point/dir selection streams (NOT training)
+RANDOM_STATE = 42
 
-HIDDEN = {"adult": (32, 32, 16), "compas": (16, 16),
-          "german": (16, 16), "diabetes": (16, 16)}
 DATASETS = ("compas", "german", "diabetes", "adult")
 
 
 # ---------------------------------------------------------------------------
-# Data loading — the provenance spec of the archived artifacts.
+# E3c preprocessing / split specification.
 # ---------------------------------------------------------------------------
 def load_adult():
+    import pandas as pd
     cols = ["age", "workclass", "fnlwgt", "education", "education-num",
             "marital-status", "occupation", "relationship", "race", "sex",
             "capital-gain", "capital-loss", "hours-per-week", "native-country",
             "income"]
-    df = pd_read(RAW / "adult.data", names=cols)
+    df = pd.read_csv(RAW / "adult.data", names=cols, na_values=["?", " ?"],
+                     skipinitialspace=True).dropna()
     df.columns = [c.replace(".", "-").strip() for c in df.columns]
     y = (df["income"].astype(str).str.strip().str.startswith(">50K")).astype(int).to_numpy()
     X = df.drop(columns=["income"])
-    NUM = [c for c in ["age", "fnlwgt", "education-num", "capital-gain",
-                       "capital-loss", "hours-per-week"] if c in X.columns]
+    NUM = ["age", "fnlwgt", "education-num", "capital-gain",
+           "capital-loss", "hours-per-week"]
     CAT = [c for c in X.columns if c not in NUM]
-    return X, y, NUM, CAT
-
-
-def pd_read(path, names=None, **kw):
-    import pandas as pd
-    if path.suffix == ".data" and names is not None:
-        return pd.read_csv(path, names=names, na_values=["?", " ?"],
-                           skipinitialspace=True).dropna()
-    return pd.read_csv(path, **kw)
+    return X, y, NUM, CAT, 0.20, 400, (32, 32, 16)
 
 
 def load_compas():
     import pandas as pd
-    df = pd.read_csv(RAW / "propublica_data_for_fairml.csv")
-    y = df["Two_yr_Recidivism"].astype(int).to_numpy()
-    X = df.drop(columns=["Two_yr_Recidivism", "score_factor"])
-    return X, y, list(X.columns), []
+    df = pd.read_csv(RAW / "compas.csv")
+    target_col = "Two_yr_Recidivism"
+    drop = ["score_factor"] if "score_factor" in df.columns else []
+    y = df[target_col].astype(int).to_numpy()
+    X = df.drop(columns=[target_col] + drop)
+    return X, y, list(X.columns), [], 0.25, 800, (16, 16)
 
 
 def load_german():
     import pandas as pd
-    names = [f"A{i}" for i in range(1, 21)] + ["Risk"]
-    df = pd.read_csv(RAW / "german.data", sep=r"\s+", names=names, header=None)
-    y = (df["Risk"] == 2).astype(int).to_numpy()
-    NUM = ["A2", "A5", "A8", "A11", "A13", "A16", "A18"]
-    for c in NUM:
-        df[c] = pd.to_numeric(df[c])
+    df = pd.read_csv(RAW / "german.csv")
+    df = df.loc[:, ~df.columns.str.startswith("Unnamed")]
+    yraw = df["Risk"]
+    if yraw.dtype.kind == "O":
+        y = (yraw.astype(str).str.strip() == "bad").astype(int).to_numpy()
+    else:
+        y = yraw.astype(int).to_numpy()
     X = df.drop(columns=["Risk"])
-    CAT = [c for c in X.columns if c not in NUM]
-    return X, y, NUM, CAT
+    for col in X.columns:
+        if X[col].dtype.kind == "O":
+            X[col] = X[col].fillna("NA")
+    NUM = [c for c in X.columns if X[c].dtype.kind != "O"]
+    CAT = [c for c in X.columns if X[c].dtype.kind == "O"]
+    return X, y, NUM, CAT, 0.25, 800, (16, 16)
+
+
+DIABETES_DROP_COLS = [
+    "encounter_id", "patient_nbr",
+    "weight", "payer_code", "medical_specialty",
+    "examide", "citoglipton",
+    "diag_1", "diag_2", "diag_3",
+]
+DIABETES_SAMPLE_LIMIT = 20000
 
 
 def load_diabetes():
     import pandas as pd
+    rng = np.random.default_rng(RANDOM_STATE)
     df = pd.read_csv(RAW / "diabetic_data.csv", low_memory=False)
-    df.columns = [c.strip() for c in df.columns]
-    DROP = ["encounter_id", "patient_nbr", "weight", "payer_code",
-            "medical_specialty", "examide", "citoglipton",
-            "diag_1", "diag_2", "diag_3"]
-    df = df.drop(columns=[c for c in DROP if c in df.columns])
+    df = df.drop(columns=[c for c in DIABETES_DROP_COLS if c in df.columns])
     df = df.replace("?", np.nan)
     for c in df.columns:
         if df[c].isna().any():
-            m = df[c].mode(dropna=True)
-            if len(m) > 0:
-                df[c] = df[c].fillna(m.iloc[0])
+            mv = df[c].mode(dropna=True)
+            if len(mv) > 0:
+                df[c] = df[c].fillna(mv.iloc[0])
     y = (df["readmitted"].astype(str).str.strip() == "<30").astype(int).to_numpy()
     X = df.drop(columns=["readmitted"])
-    NUM = [c for c in X.columns if pd.api.types.is_numeric_dtype(X[c])]
-    CAT = [c for c in X.columns if not pd.api.types.is_numeric_dtype(X[c])]
-    return X, y, NUM, CAT
+    if len(X) > DIABETES_SAMPLE_LIMIT:
+        idx = rng.choice(len(X), size=DIABETES_SAMPLE_LIMIT, replace=False)
+        X = X.iloc[idx].reset_index(drop=True)
+        y = y[idx]
+    NUM = [c for c in X.columns if X[c].dtype.kind != "O"]
+    CAT = [c for c in X.columns if X[c].dtype.kind == "O"]
+    return X, y, NUM, CAT, 0.25, 800, (16, 16)
 
 
 LOADERS = {"adult": load_adult, "compas": load_compas,
@@ -149,7 +144,7 @@ def _ohe():
 
 
 # ---------------------------------------------------------------------------
-# Metrics.
+# Metrics / explainers (identical to e3f_multiseed.py).
 # ---------------------------------------------------------------------------
 def topk_set(phi, k=3):
     return frozenset(np.argsort(-np.abs(phi))[:k].tolist())
@@ -187,9 +182,6 @@ def logit_grad(net, x):
     return (net.weights[-1] @ J).flatten()
 
 
-# ---------------------------------------------------------------------------
-# Explainers (probability target, Table IV configuration).
-# ---------------------------------------------------------------------------
 def sample_in_ball(x0, r, m, rng_local):
     n = x0.size
     dirs = rng_local.standard_normal((m, n))
@@ -256,16 +248,16 @@ def lime_inaip(mlp, x, x0, r, rng_local):
 # ---------------------------------------------------------------------------
 # Per (dataset, seed): retrain + radii + two-cohort sweep.
 # ---------------------------------------------------------------------------
-def run_seed(ds, seed, X, y, NUM, CAT):
+def run_seed(ds, seed, X, y, NUM, CAT, test_size, max_iter, hidden):
     preproc = ColumnTransformer([("num", StandardScaler(), NUM),
                                  ("cat", _ohe(), CAT)])
     X_tr_raw, X_te_raw, y_tr, y_te = train_test_split(
-        X, y, test_size=TEST_SIZE, stratify=y, random_state=seed)
+        X, y, test_size=test_size, stratify=y, random_state=seed)
     X_tr = preproc.fit_transform(X_tr_raw).astype(np.float64)
     X_te = preproc.transform(X_te_raw).astype(np.float64)
 
-    mlp = MLPClassifier(hidden_layer_sizes=HIDDEN[ds], activation="relu",
-                        max_iter=MAX_ITER, random_state=seed,
+    mlp = MLPClassifier(hidden_layer_sizes=hidden, activation="relu",
+                        max_iter=max_iter, random_state=seed,
                         early_stopping=True, validation_fraction=0.1)
     mlp.fit(X_tr, y_tr)
     acc = float(mlp.score(X_te, y_te))
@@ -323,7 +315,6 @@ def run_seed(ds, seed, X, y, NUM, CAT):
                     "sj3": float(soft_jaccard3(phi_r, phi_p)),
                 })
 
-    # gradient reference (free): invariance inside P(x0) at eta = 0.9
     g_j3 = []
     for x0_i, r in zip(work_idx, work_r):
         x0 = X_te[x0_i]
@@ -359,14 +350,18 @@ def main():
     results = {"seeds": SEEDS, "eta": ETA, "n_points": N_POINTS,
                "k_dirs": K_DIRS,
                "kshap": {"background": KSHAP_BACKGROUND, "nsamples": KSHAP_NSAMPLES},
-               "lime_nsamples": LIME_NSAMPLES, "datasets": {}}
-    ok = True
+               "lime_nsamples": LIME_NSAMPLES,
+               "pipeline": "e3c", "datasets": {}}
     for ds in DATASETS:
-        X, y, NUM, CAT = LOADERS[ds]()
+        X, y, NUM, CAT, test_size, max_iter, hidden = LOADERS[ds]()
+        print(f"=== {ds}: rows={len(X)}  num={len(NUM)}  cat={len(CAT)}", flush=True)
         ds_out = []
         for seed in SEEDS:
             print(f"  [{ds} seed={seed}]", flush=True)
-            ds_out.append(run_seed(ds, seed, X, y, NUM, CAT))
+            ds_out.append(run_seed(ds, seed, X, y, NUM, CAT,
+                                   test_size, max_iter, hidden))
+            print(f"    acc={ds_out[-1]['test_acc']:.4f} "
+                  f"nfeat={ds_out[-1]['n_features']}", flush=True)
         across = {}
         for metric in ds_out[0]["agg"]:
             vals = np.array([o["agg"][metric] for o in ds_out])
@@ -379,6 +374,7 @@ def main():
         accs = [o["test_acc"] for o in ds_out]
         results["datasets"][ds] = {
             "per_seed": ds_out, "across_seeds": across,
+            "n_features": ds_out[0]["n_features"],
             "acc_median": float(np.median(accs)),
             "acc_iqr": [float(np.percentile(accs, 25)),
                         float(np.percentile(accs, 75))],
@@ -387,13 +383,12 @@ def main():
                        "inaip__kshap__j3_mean", "inaip__lime__j3_mean"):
             m = across[metric]
             print(f"    {ds} {metric}: {m['median']:.4f} "
-                  f"[{m['iqr'][0]:.4f},{m['iqr'][1]:.4f}]")
+                  f"[{m['iqr'][0]:.4f},{m['iqr'][1]:.4f}]", flush=True)
 
     results["n_seeds"] = len(SEEDS)
     results["experiment_complete"] = all(
         len(v["per_seed"]) == len(SEEDS) for v in results["datasets"].values())
-
-    out = RESULTS_DIR / "e3f_multiseed.json"
+    out = RESULTS_DIR / "e3f_multiseed_e3c.json"
     out.write_text(json.dumps(results, indent=1))
     print(f"Saved: {out}")
     return 0 if results["experiment_complete"] else 2

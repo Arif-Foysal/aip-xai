@@ -1,0 +1,110 @@
+{
+ "eta": 0.9,
+ "n_points": 80,
+ "k_dirs": 5,
+ "budgets": [
+  100,
+  500,
+  2000
+ ],
+ "pipeline": "e3c",
+ "datasets": {
+  "compas": {
+   "n_features": 10,
+   "n_points": 80,
+   "budgets": {
+    "100": {
+     "j3_mean": 0.93,
+     "j3_median": 1.0,
+     "self_noise_mean": 0.96875,
+     "self_noise_median": 1.0
+    },
+    "500": {
+     "j3_mean": 0.97125,
+     "j3_median": 1.0,
+     "self_noise_mean": 1.0,
+     "self_noise_median": 1.0
+    },
+    "2000": {
+     "j3_mean": 0.9825,
+     "j3_median": 1.0,
+     "self_noise_mean": 1.0,
+     "self_noise_median": 1.0
+    }
+   }
+  },
+  "german": {
+   "n_features": 26,
+   "n_points": 80,
+   "budgets": {
+    "100": {
+     "j3_mean": 0.82875,
+     "j3_median": 1.0,
+     "self_noise_mean": 0.88375,
+     "self_noise_median": 1.0
+    },
+    "500": {
+     "j3_mean": 0.95875,
+     "j3_median": 1.0,
+     "self_noise_mean": 0.9375,
+     "self_noise_median": 1.0
+    },
+    "2000": {
+     "j3_mean": 0.9725,
+     "j3_median": 1.0,
+     "self_noise_mean": 0.95625,
+     "self_noise_median": 1.0
+    }
+   }
+  },
+  "diabetes": {
+   "n_features": 96,
+   "n_points": 80,
+   "budgets": {
+    "100": {
+     "j3_mean": 0.40875,
+     "j3_median": 0.5,
+     "self_noise_mean": 0.52125,
+     "self_noise_median": 0.5
+    },
+    "500": {
+     "j3_mean": 0.75,
+     "j3_median": 1.0,
+     "self_noise_mean": 0.7737499999999999,
+     "self_noise_median": 1.0
+    },
+    "2000": {
+     "j3_mean": 0.87275,
+     "j3_median": 1.0,
+     "self_noise_mean": 0.8425,
+     "self_noise_median": 1.0
+    }
+   }
+  },
+  "adult": {
+   "n_features": 103,
+   "n_points": 80,
+   "budgets": {
+    "100": {
+     "j3_mean": 0.5835000000000001,
+     "j3_median": 0.5,
+     "self_noise_mean": 0.6125,
+     "self_noise_median": 0.5
+    },
+    "500": {
+     "j3_mean": 0.8825,
+     "j3_median": 1.0,
+     "self_noise_mean": 0.88125,
+     "self_noise_median": 1.0
+    },
+    "2000": {
+     "j3_mean": 0.9075,
+     "j3_median": 1.0,
+     "self_noise_mean": 0.925,
+     "self_noise_median": 1.0
+    }
+   }
+  }
+ },
+ "experiment_complete": true
+}
