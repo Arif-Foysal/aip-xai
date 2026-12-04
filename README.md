@@ -24,7 +24,7 @@ The paper's two headline findings, both reproduced by this package:
    below the certified escape radius — and confining their sampling regions to
    the AIP removes most of that instability.
 
-`verify.py` re-derives **147 manuscript claims** from freshly executed
+`verify.py` re-derives **154 manuscript claims** from freshly executed
 experiments — every number in the paper is checked against a rerun, and
 `python verify.py` alone re-checks the archived results in seconds.
 
@@ -34,7 +34,7 @@ experiments — every number in the paper is checked against a rerun, and
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python run_all.py            # full suite, then verify.py: expect "147/147 claims passed"
+python run_all.py            # full suite, then verify.py: expect "154/154 claims passed"
 python verify.py             # re-check claims against existing results/*.json
 ```
 
@@ -76,7 +76,7 @@ perturbations or checking containment (`np.all(signs * (W @ x + b) >= 0)`).
 ## Claim verification without a full rerun
 
 The archived `results/*.json` produced by the paper's executed experimental runs ship with
-the repository, so `python verify.py` alone re-checks all 147 claims in
+the repository, so `python verify.py` alone re-checks all 154 claims in
 seconds. Delete `results/` (or run the experiments) to regenerate everything
 from scratch.
 
