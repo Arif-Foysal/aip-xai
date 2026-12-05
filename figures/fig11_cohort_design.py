@@ -76,12 +76,16 @@ def main():
     x0l = np.array([1.25, 1.15])
     draw_chamber(axl, x0l, inaip=False, r=0.9)
     axl.set_title("standard cohort", fontsize=9)
-    axl.text(0.03, 0.93, "samples spill outside $\\mathcal{P}(x_0)$",
+    axl.text(0.03, 0.96, "samples spill outside $\\mathcal{P}(x_0)$",
              transform=axl.transAxes, fontsize=7, color="#7f7f7f")
+    axl.text(0.03, 0.80, "KernelSHAP: $\\times$ unstable\nLIME: $\\times$ unstable",
+             transform=axl.transAxes, fontsize=7, color="#d62728")
     draw_chamber(axr, x0l.copy(), inaip=True, r=0.9)
     axr.set_title("in-polytope cohort", fontsize=9)
     axr.text(0.03, 0.93, "samples confined to $\\mathcal{B}(x_0,0.95\\,r)$",
              transform=axr.transAxes, fontsize=7, color="#d62728")
+    axr.text(0.03, 0.80, "KernelSHAP: $\\times$ unstable\nLIME: $\\checkmark$ improved agreement",
+             transform=axr.transAxes, fontsize=7, color="#2ca02c")
     fig.legend(loc="lower center", ncol=3, fontsize=6.5, bbox_to_anchor=(0.5, -0.00),
                frameon=False)
     fig.tight_layout(pad=0.3)

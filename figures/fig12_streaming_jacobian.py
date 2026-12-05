@@ -62,7 +62,7 @@ _TEMPLATE = r"""\documentclass[tikz,border=3pt]{standalone}
   \node[ibx, below=14mm of X0] (J0) {$J^{(1)}=W^{(1)}$\\[0.5pt]{\scriptsize\itshape\color{black!55}input Jacobian}};
   \node[jc,  right=7mm of J0] (J1) {$J^{(1)}$\\[0.5pt]{\scriptsize\itshape\color{black!55}layer-1 Jacobian}};
   \node[el,  right=4mm of J1] (EJ) {$\cdots$};
-  \node[jc,  right=8mm of EJ] (JL) {$J^{(L)}$\\[0.5pt]{\scriptsize\itshape\color{black!55}output-layer Jacobian}};
+  \node[jc,  right=8mm of EJ] (JL) {$J^{(L-1)}$\\[0.5pt]{\scriptsize\itshape\color{black!55}last hidden-layer Jacobian}};
   \node[mn,  right=9mm of JL] (M) {$O(w_{\max}n)$\\[0.5pt]{\scriptsize\itshape\color{black!55}streaming memory}};
 
   % ---- row titles ----
