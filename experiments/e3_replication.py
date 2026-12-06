@@ -428,7 +428,13 @@ def main():
     # sigma_bar = mean per-feature std of the preprocessed matrix (~0.207), the same
     # convention as the other datasets; reproduces Table 5's Adult column
     # (median 0.028, p95 0.124). radii_full spans the full 6,033-input test split.
-    sigma_bar_adult = float(np.mean(np.std(X_test, axis=0)))
+    # X_test is already StandardScaler-scaled (per-feature std 1), so the mean
+    # per-feature std there is 1.0; the Table 7 convention divides by the
+    # sigma_bar of the preprocessed TRAINING split (~0.2064), matching
+    # adult_radii_full.py and the other three datasets.
+    _radii_meta = json.loads((ADULT_DIR / "radii.json").read_text())
+    sigma_bar_adult = float(_radii_meta["sigma_bar"])
+    assert abs(sigma_bar_adult - 0.2064) < 0.01, sigma_bar_adult
     outputs["adult"] = ReplRunner("adult", net, ReLULogitProba(net).predict_proba,
                                   X_test, y_test, radii_full, test_indices,
                                   sigma_bar=sigma_bar_adult,

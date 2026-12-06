@@ -48,6 +48,10 @@ def check(key, op, value, tol, got, load, dataset=None):
         return v < value, f"{key}={v:.6g} vs < {value}"
     if op == "gt":
         return v > value, f"{key}={v:.6g} vs > {value}"
+    if op == "range_in":
+        lo, hi = value
+        ok = lo - tol <= v <= hi + tol if isinstance(v, float) else all(lo <= x <= hi for x in v)
+        return ok, f"{key}={v} in [{lo}, {hi}]"
     if op == "all_approx":
         return all(abs(x - value) <= tol for x in v), f"{key} all \u2264 {value} \u00b1 {tol}"
     return False, f"{key}: unknown op {op}"
@@ -109,7 +113,12 @@ def main():
                  "e3e_prob": "E3e matched probability-target baseline",
                  "e3f_multiseed": "E3f multi-seed replication",
                  "misc_metrics": "runtimes + memory",
-                 "table5_radius_full": "Table 5 Adult radii (full test split)"}[exp]
+                 "table5_radius_full": "Table 5 Adult radii (full test split)",
+                 "table7_radius_stats": "Table 7 escape-radius stats (all datasets)",
+                 "table7_german": "Table 7 German radius stats",
+                 "table7_diabetes": "Table 7 Diabetes radius stats",
+                 "table7_compas": "Table 7 COMPAS radius stats",
+                 "e3f_adult_103col": "E3f Adult rerun (frozen 103-column layout)"}[exp]
         print(f"\n== {title}")
         if "file" in cs:
             got = load(cs["file"])

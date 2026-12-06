@@ -964,8 +964,14 @@
     {
      "key": "extent.ratio_iqr",
      "op": "approx",
-     "value": [10.7, 49.7],
-     "tol": [3, 8],
+     "value": [
+      10.7,
+      49.7
+     ],
+     "tol": [
+      3,
+      8
+     ],
      "cite": "Sec. V-C facet control: 'interquartile range 11--50'"
     },
     {
@@ -1033,7 +1039,7 @@
     {
      "key": "magnitude.ip_pert_norm_median",
      "op": "approx",
-     "value": 9.0e-05,
+     "value": 9e-05,
      "tol": 2.5e-05,
      "cite": "Sec. V-C magnitude metrics: 'median norm 0.9e-4'"
     },
@@ -1115,32 +1121,185 @@
    "file": "../data/adult_model/radii.json",
    "claims": [
     {
-     "radius_scale_full": {"attr": "n", "op": "eq", "value": 6027},
+     "radius_scale_full": {
+      "attr": "n",
+      "op": "eq",
+      "value": 6027
+     },
      "cite": "Table 5: '6027 of the 6033 Adult test inputs (six fall below the floor)'"
     },
     {
-     "radius_scale_full": {"attr": "n_total", "op": "eq", "value": 6033},
+     "radius_scale_full": {
+      "attr": "n_total",
+      "op": "eq",
+      "value": 6033
+     },
      "cite": "Table 5 caption: Adult test inputs"
     },
     {
-     "radius_scale_full": {"attr": "median", "op": "approx", "value": 0.028, "tol": 0.002},
+     "radius_scale_full": {
+      "attr": "median",
+      "op": "approx",
+      "value": 0.028,
+      "tol": 0.002
+     },
      "cite": "Table 5 Adult median r/sigma = 0.028"
     },
     {
-     "radius_scale_full": {"attr": "p25", "op": "approx", "value": 0.012, "tol": 0.002},
+     "radius_scale_full": {
+      "attr": "p25",
+      "op": "approx",
+      "value": 0.012,
+      "tol": 0.002
+     },
      "cite": "Table 5 Adult 25th percentile = 0.012"
     },
     {
-     "radius_scale_full": {"attr": "p75", "op": "approx", "value": 0.058, "tol": 0.003},
+     "radius_scale_full": {
+      "attr": "p75",
+      "op": "approx",
+      "value": 0.058,
+      "tol": 0.003
+     },
      "cite": "Table 5 Adult 75th percentile = 0.058"
     },
     {
-     "radius_scale_full": {"attr": "p95", "op": "approx", "value": 0.124, "tol": 0.003},
+     "radius_scale_full": {
+      "attr": "p95",
+      "op": "approx",
+      "value": 0.124,
+      "tol": 0.003
+     },
      "cite": "Table 5 Adult 95th percentile = 0.124"
     },
     {
-     "radius_scale_full": {"attr": "frac_lt_1", "op": "approx", "value": 1.0, "tol": 0.001},
+     "radius_scale_full": {
+      "attr": "frac_lt_1",
+      "op": "approx",
+      "value": 1.0,
+      "tol": 0.001
+     },
      "cite": "Table 5 Adult fraction < 1 sigma = 1.000"
+    }
+   ]
+  },
+  "e3f_adult_103col": {
+   "file": "e3f_adult_103col.json",
+   "note": "Five-seed Adult replication on the frozen 103-column representation (OHE drop='if_binary' fit once on the full cleaned pool). Replaces the 104-input arm of e3f_multiseed_e3c.json; Table 6 Adult column and the response-letter R1-6 table.",
+   "claims": [
+    {
+     "key": "adult.acc_median",
+     "op": "approx",
+     "value": 0.8487,
+     "tol": 0.001,
+     "cite": "Table 6 Adult retrain acc 0.849"
+    },
+    {
+     "key": "adult.accs",
+     "op": "range_in",
+     "value": [
+      0.846,
+      0.855
+     ],
+     "cite": "five retrains span 0.846-0.855"
+    },
+    {
+     "key": "adult.n_features",
+     "op": "eq",
+     "value": 103,
+     "cite": "identical 103-input representation"
+    },
+    {
+     "key": "adult.across_seeds.std__kshap__j3_mean.median",
+     "op": "approx",
+     "value": 0.55,
+     "tol": 0.005,
+     "cite": "Table 6 KernelSHAP std Adult"
+    },
+    {
+     "key": "adult.across_seeds.inaip__kshap__j3_mean.median",
+     "op": "approx",
+     "value": 0.1,
+     "tol": 0.005,
+     "cite": "Table 6 KernelSHAP AIP Adult"
+    },
+    {
+     "key": "adult.across_seeds.std__lime__j3_mean.median",
+     "op": "approx",
+     "value": 0.67,
+     "tol": 0.005,
+     "cite": "Table 6 LIME std Adult"
+    },
+    {
+     "key": "adult.across_seeds.inaip__lime__j3_mean.median",
+     "op": "approx",
+     "value": 0.87,
+     "tol": 0.005,
+     "cite": "Table 6 LIME AIP Adult"
+    }
+   ]
+  },
+  "table7_german": {
+   "file": "e3_replication_german.json",
+   "claims": [
+    {
+     "key": "radius_stats.p50",
+     "value": 0.0467,
+     "tol": 0.001,
+     "cite": "Table 7 German median 0.047",
+     "op": "approx"
+    },
+    {
+     "key": "radius_stats.p95",
+     "value": 0.1885,
+     "tol": 0.002,
+     "cite": "Table 7 German p95 0.189",
+     "op": "approx"
+    }
+   ]
+  },
+  "table7_diabetes": {
+   "file": "e3_replication_diabetes.json",
+   "claims": [
+    {
+     "key": "radius_stats.p50",
+     "value": 0.1436,
+     "tol": 0.001,
+     "cite": "Table 7 Diabetes median 0.144",
+     "op": "approx"
+    },
+    {
+     "key": "radius_stats.p75",
+     "value": 0.2874,
+     "tol": 0.002,
+     "cite": "Table 7 Diabetes p75 0.287",
+     "op": "approx"
+    },
+    {
+     "key": "radius_stats.p95",
+     "value": 0.5853,
+     "tol": 0.002,
+     "cite": "Table 7 Diabetes p95 0.585",
+     "op": "approx"
+    },
+    {
+     "key": "radius_stats.frac_lt_1",
+     "value": 0.9966,
+     "tol": 0.002,
+     "cite": "Table 7 Diabetes frac<1 0.997",
+     "op": "approx"
+    }
+   ]
+  },
+  "table7_compas": {
+   "file": "e3_replication_compas.json",
+   "claims": [
+    {
+     "key": "radius_stats.p50",
+     "value": 0.0363,
+     "tol": 0.001,
+     "cite": "Table 7 COMPAS median 0.036",
+     "op": "approx"
     }
    ]
   }
