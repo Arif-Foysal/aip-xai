@@ -22,7 +22,7 @@ data = json.loads((ROOT / "results" / "e1_synthetic_radius.json").read_text())
 tests = data["per_test"]
 r_s = np.array([t["r_streaming"] for t in tests])
 r_b = np.array([t["r_bruteforce"] for t in tests])
-rel = np.abs(r_s - r_b) / r_s
+rel = np.abs(r_s - r_b) / r_b  # magnitude; denominator is the oracle radius (text convention)
 
 
 def main():
@@ -45,17 +45,19 @@ def main():
     axa.annotate("identity, \u00b15%", xy=(0.55, 0.32), xycoords="axes fraction",
                  fontsize=7, color="0.35")
 
-    axb.hist(rel * 100, bins=np.linspace(0, 25, 26), color="#2ca02c",
+    axb.hist(rel * 100, bins=np.linspace(0, 20, 21), color="#2ca02c",
              edgecolor="white", alpha=0.85)
     axb.axvline(5, color="#d62728", lw=0.9, ls="--")
-    axb.set_xlabel(r"relative error $|r-r_{\mathrm{num}}|/r$ (\%)")
+    axb.set_xlabel(r"relative error $|r-r_{\mathrm{num}}|/r_{\mathrm{num}}$ (%)")
     axb.set_ylabel("cases")
     axb.set_title("(b)", loc="left")
-    frac = data["tight_within_5pct_fraction"]
     # Annotate the max explicitly so the "max 19.6%" text claim cannot be
-    # misread against the last histogram bin edge (25%).
-    axb.text(0.97, 0.95,
-             f"{frac*100:.0f}% below 5%\nmax |rel err|: {np.max(rel)*100:.1f}%",
+    # misread against the last histogram bin edge (20%).
+    ok_bound = "all cases" if data["bound_holds_all_cases"] else "FAILED"
+    ok_flip = "all cases" if data["flipped_at_r_all_cases"] else "FAILED"
+    axb.text(0.97, 0.97,
+             f"bound holds: {ok_bound}\nflips at r: {ok_flip}\n\n"
+             f"max |rel err|: {np.max(np.abs(rel))*100:.1f}%",
              transform=axb.transAxes, ha="right", va="top", fontsize=7)
 
     fig.tight_layout(pad=0.4)
