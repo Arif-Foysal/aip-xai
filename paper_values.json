@@ -755,6 +755,83 @@
     }
    ]
   },
+  "e3f_multiseed_grad": {
+   "file": "e3f_multiseed_grad.json",
+   "claims": [
+    {
+     "key": "across.ig__j3_mean",
+     "op": "approx",
+     "value": [
+      0.985,
+      0.99,
+      0.9875,
+      0.995
+     ],
+     "tol": [
+      0.005,
+      0.005,
+      0.005,
+      0.005
+     ],
+     "iqr": [
+      [
+       0.98,
+       0.995
+      ],
+      [
+       0.99,
+       0.995
+      ],
+      [
+       0.9875,
+       0.9925
+      ],
+      [
+       0.99,
+       1.0
+      ]
+     ],
+     "cite": "Table 6 row IG: across-seed median (IQR) of mean Jaccard@3 (COMPAS/German/Diabetes/Adult)",
+     "prec": 4
+    },
+    {
+     "key": "across.sg__j3_mean",
+     "op": "approx",
+     "value": [
+      0.955,
+      0.8945,
+      0.965,
+      0.9575
+     ],
+     "tol": [
+      0.005,
+      0.005,
+      0.005,
+      0.005
+     ],
+     "iqr": [
+      [
+       0.95,
+       0.96
+      ],
+      [
+       0.8875,
+       0.91
+      ],
+      [
+       0.955,
+       0.99
+      ],
+      [
+       0.9285,
+       0.9625
+      ]
+     ],
+     "cite": "Table 6 row SmoothGrad: across-seed median (IQR) of mean Jaccard@3 (COMPAS/German/Diabetes/Adult)",
+     "prec": 4
+    }
+   ]
+  },
   "e3b_budget": {
    "file": "e3b_budget_e3c.json",
    "claims": [

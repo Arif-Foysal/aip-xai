@@ -112,6 +112,7 @@ def main():
                  "e3e_logit": "E3e logit-target control",
                  "e3e_prob": "E3e matched probability-target baseline",
                  "e3f_multiseed": "E3f multi-seed replication",
+                 "e3f_multiseed_grad": "E3f multi-seed replication (IG + SmoothGrad)",
                  "misc_metrics": "runtimes + memory",
                  "table5_radius_full": "Table 5 Adult radii (full test split)",
                  "table7_radius_stats": "Table 7 escape-radius stats (all datasets)",
@@ -219,20 +220,22 @@ def main():
                 metric = claim["key"][len("across."):]
                 v = [got["datasets"][ds]["across_seeds"][metric]["median"] for ds in
                      ("compas", "german", "diabetes", "adult")]
-                # compare at the paper's print precision (2 decimals): the paper
-                # prints median (IQR) rounded, so verify rounded values
-                ok = all(abs(round(a, 2) - b) <= t for a, b, t in zip(v, claim["value"], claim["tol"]))
+                # compare at the paper's print precision (2 decimals, unless the
+                # claim specifies finer "prec"): the paper prints median (IQR)
+                # rounded, so verify rounded values
+                prec = claim.get("prec", 2)
+                ok = all(abs(round(a, prec) - b) <= t for a, b, t in zip(v, claim["value"], claim["tol"]))
                 iqr = claim.get("iqr")
                 extra = ""
                 if iqr and ok:
                     for k, ds in enumerate(("compas", "german", "diabetes", "adult")):
                         got_iqr = got["datasets"][ds]["across_seeds"][metric]["iqr"]
-                        if not (got_iqr[0] - 0.005 <= claim["value"][k] <= got_iqr[1] + 0.005):
+                        if not (got_iqr[0] - 10 ** (-prec) / 2 <= claim["value"][k] <= got_iqr[1] + 10 ** (-prec) / 2):
                             ok = False
                             fails += 1
                             print(f"  [FAIL] {metric} {ds}: paper median {claim['value'][k]} "
                                   f"outside computed IQR {got_iqr}")
-                        if not ([round(x, 2) for x in got_iqr] == iqr[k]):
+                        if not ([round(x, prec) for x in got_iqr] == iqr[k]):
                             ok = False
                             fails += 1
                             print(f"  [FAIL] {metric} {ds}: IQR {[round(x,3) for x in got_iqr]} "

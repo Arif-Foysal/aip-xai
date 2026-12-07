@@ -1,0 +1,342 @@
+{
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "eta": 0.9,
+ "n_points": 40,
+ "k_dirs": 5,
+ "ig_steps": 50,
+ "smoothgrad": {
+  "steps": 50,
+  "sigma": 0.1
+ },
+ "pipeline": "e3f-grad",
+ "datasets": {
+  "compas": {
+   "per_seed": [
+    {
+     "dataset": "compas",
+     "seed": 42,
+     "test_acc": 0.6785482825664291,
+     "agg": {
+      "ig__j3_mean": 0.9725,
+      "sg__j3_mean": 0.96
+     }
+    },
+    {
+     "dataset": "compas",
+     "seed": 43,
+     "test_acc": 0.6876215165262476,
+     "agg": {
+      "ig__j3_mean": 0.995,
+      "sg__j3_mean": 0.9325
+     }
+    },
+    {
+     "dataset": "compas",
+     "seed": 44,
+     "test_acc": 0.662346079066753,
+     "agg": {
+      "ig__j3_mean": 0.985,
+      "sg__j3_mean": 0.98
+     }
+    },
+    {
+     "dataset": "compas",
+     "seed": 45,
+     "test_acc": 0.6558651976668827,
+     "agg": {
+      "ig__j3_mean": 0.98,
+      "sg__j3_mean": 0.95
+     }
+    },
+    {
+     "dataset": "compas",
+     "seed": 46,
+     "test_acc": 0.6461438755670771,
+     "agg": {
+      "ig__j3_mean": 0.9975,
+      "sg__j3_mean": 0.955
+     }
+    }
+   ],
+   "across_seeds": {
+    "ig__j3_mean": {
+     "per_seed": [
+      0.9725,
+      0.995,
+      0.985,
+      0.98,
+      0.9975
+     ],
+     "median": 0.985,
+     "iqr": [
+      0.98,
+      0.995
+     ]
+    },
+    "sg__j3_mean": {
+     "per_seed": [
+      0.96,
+      0.9325,
+      0.98,
+      0.95,
+      0.955
+     ],
+     "median": 0.955,
+     "iqr": [
+      0.95,
+      0.96
+     ]
+    }
+   },
+   "n_features": 10
+  },
+  "german": {
+   "per_seed": [
+    {
+     "dataset": "german",
+     "seed": 42,
+     "test_acc": 0.704,
+     "agg": {
+      "ig__j3_mean": 0.995,
+      "sg__j3_mean": 0.91
+     }
+    },
+    {
+     "dataset": "german",
+     "seed": 43,
+     "test_acc": 0.716,
+     "agg": {
+      "ig__j3_mean": 0.9875,
+      "sg__j3_mean": 0.853
+     }
+    },
+    {
+     "dataset": "german",
+     "seed": 44,
+     "test_acc": 0.712,
+     "agg": {
+      "ig__j3_mean": 0.99,
+      "sg__j3_mean": 0.8875
+     }
+    },
+    {
+     "dataset": "german",
+     "seed": 45,
+     "test_acc": 0.704,
+     "agg": {
+      "ig__j3_mean": 0.9975,
+      "sg__j3_mean": 0.8945000000000001
+     }
+    },
+    {
+     "dataset": "german",
+     "seed": 46,
+     "test_acc": 0.684,
+     "agg": {
+      "ig__j3_mean": 0.99,
+      "sg__j3_mean": 0.93
+     }
+    }
+   ],
+   "across_seeds": {
+    "ig__j3_mean": {
+     "per_seed": [
+      0.995,
+      0.9875,
+      0.99,
+      0.9975,
+      0.99
+     ],
+     "median": 0.99,
+     "iqr": [
+      0.99,
+      0.995
+     ]
+    },
+    "sg__j3_mean": {
+     "per_seed": [
+      0.91,
+      0.853,
+      0.8875,
+      0.8945000000000001,
+      0.93
+     ],
+     "median": 0.8945000000000001,
+     "iqr": [
+      0.8875,
+      0.91
+     ]
+    }
+   },
+   "n_features": 26
+  },
+  "diabetes": {
+   "per_seed": [
+    {
+     "dataset": "diabetes",
+     "seed": 42,
+     "test_acc": 0.8892,
+     "agg": {
+      "ig__j3_mean": 0.9875,
+      "sg__j3_mean": 0.955
+     }
+    },
+    {
+     "dataset": "diabetes",
+     "seed": 43,
+     "test_acc": 0.8886,
+     "agg": {
+      "ig__j3_mean": 0.995,
+      "sg__j3_mean": 0.9475
+     }
+    },
+    {
+     "dataset": "diabetes",
+     "seed": 44,
+     "test_acc": 0.8888,
+     "agg": {
+      "ig__j3_mean": 0.985,
+      "sg__j3_mean": 0.965
+     }
+    },
+    {
+     "dataset": "diabetes",
+     "seed": 45,
+     "test_acc": 0.8888,
+     "agg": {
+      "ig__j3_mean": 0.9875,
+      "sg__j3_mean": 0.99
+     }
+    },
+    {
+     "dataset": "diabetes",
+     "seed": 46,
+     "test_acc": 0.891,
+     "agg": {
+      "ig__j3_mean": 0.9925,
+      "sg__j3_mean": 0.995
+     }
+    }
+   ],
+   "across_seeds": {
+    "ig__j3_mean": {
+     "per_seed": [
+      0.9875,
+      0.995,
+      0.985,
+      0.9875,
+      0.9925
+     ],
+     "median": 0.9875,
+     "iqr": [
+      0.9875,
+      0.9925
+     ]
+    },
+    "sg__j3_mean": {
+     "per_seed": [
+      0.955,
+      0.9475,
+      0.965,
+      0.99,
+      0.995
+     ],
+     "median": 0.965,
+     "iqr": [
+      0.955,
+      0.99
+     ]
+    }
+   },
+   "n_features": 98
+  },
+  "adult": {
+   "per_seed": [
+    {
+     "dataset": "adult",
+     "seed": 42,
+     "test_acc": 0.8488314271506713,
+     "agg": {
+      "ig__j3_mean": 1.0,
+      "sg__j3_mean": 0.892
+     }
+    },
+    {
+     "dataset": "adult",
+     "seed": 43,
+     "test_acc": 0.8476711420520471,
+     "agg": {
+      "ig__j3_mean": 0.995,
+      "sg__j3_mean": 0.9675
+     }
+    },
+    {
+     "dataset": "adult",
+     "seed": 44,
+     "test_acc": 0.8489971821647605,
+     "agg": {
+      "ig__j3_mean": 0.9875,
+      "sg__j3_mean": 0.9285
+     }
+    },
+    {
+     "dataset": "adult",
+     "seed": 45,
+     "test_acc": 0.8559588927565058,
+     "agg": {
+      "ig__j3_mean": 1.0,
+      "sg__j3_mean": 0.9575
+     }
+    },
+    {
+     "dataset": "adult",
+     "seed": 46,
+     "test_acc": 0.8531410575169899,
+     "agg": {
+      "ig__j3_mean": 0.99,
+      "sg__j3_mean": 0.9625
+     }
+    }
+   ],
+   "across_seeds": {
+    "ig__j3_mean": {
+     "per_seed": [
+      1.0,
+      0.995,
+      0.9875,
+      1.0,
+      0.99
+     ],
+     "median": 0.995,
+     "iqr": [
+      0.99,
+      1.0
+     ]
+    },
+    "sg__j3_mean": {
+     "per_seed": [
+      0.892,
+      0.9675,
+      0.9285,
+      0.9575,
+      0.9625
+     ],
+     "median": 0.9575,
+     "iqr": [
+      0.9285,
+      0.9625
+     ]
+    }
+   },
+   "n_features": 104
+  }
+ },
+ "n_seeds": 5,
+ "experiment_complete": true
+}
