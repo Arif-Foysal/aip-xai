@@ -1,0 +1,65 @@
+{
+ "experiment": "e2_smoothgrad_containment",
+ "description": "Fraction of SmoothGrad noise draws inside the AIP at x0",
+ "config": {
+  "n_points": 100,
+  "sigma": 0.1,
+  "steps": 50,
+  "etas": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "random_state": 42
+ },
+ "agg_summary": {
+  "eta0.1": {
+   "noise_inside_frac_mean": 0.025000000000000005,
+   "noise_inside_frac_median": 0.0,
+   "noise_same_pattern_frac_mean": 0.0,
+   "noise_in_ball_frac_mean": 0.0,
+   "noise_flip_frac_mean_of_means": 1.0,
+   "noise_unit_flip_frac_mean": 0.055874999999999994,
+   "noise_any_flip_frac_mean": 0.9750000000000001,
+   "noise_eps_over_r_median": 145.95221737915222,
+   "query_inside_frac_mean": 1.0,
+   "query_inside_frac_min": 1.0,
+   "query_same_pattern_frac_mean": 0.0,
+   "n_points": 100,
+   "n_noise_per_point": 50,
+   "sigma": 0.1
+  },
+  "eta0.5": {
+   "noise_inside_frac_mean": 0.0212,
+   "noise_inside_frac_median": 0.0,
+   "noise_same_pattern_frac_mean": 0.0,
+   "noise_in_ball_frac_mean": 0.0,
+   "noise_flip_frac_mean_of_means": 1.0,
+   "noise_unit_flip_frac_mean": 0.05625749999999999,
+   "noise_any_flip_frac_mean": 0.9788000000000001,
+   "noise_eps_over_r_median": 147.12310899232972,
+   "query_inside_frac_mean": 1.0,
+   "query_inside_frac_min": 1.0,
+   "query_same_pattern_frac_mean": 0.0,
+   "n_points": 100,
+   "n_noise_per_point": 50,
+   "sigma": 0.1
+  },
+  "eta0.9": {
+   "noise_inside_frac_mean": 0.024000000000000004,
+   "noise_inside_frac_median": 0.0,
+   "noise_same_pattern_frac_mean": 0.0,
+   "noise_in_ball_frac_mean": 0.0,
+   "noise_flip_frac_mean_of_means": 1.0,
+   "noise_unit_flip_frac_mean": 0.05603000000000002,
+   "noise_any_flip_frac_mean": 0.9760000000000001,
+   "noise_eps_over_r_median": 148.12920782109046,
+   "query_inside_frac_mean": 1.0,
+   "query_inside_frac_min": 1.0,
+   "query_same_pattern_frac_mean": 0.0,
+   "n_points": 100,
+   "n_noise_per_point": 50,
+   "sigma": 0.1
+  }
+ }
+}

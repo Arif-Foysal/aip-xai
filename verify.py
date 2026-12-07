@@ -119,7 +119,8 @@ def main():
                  "table7_german": "Table 7 German radius stats",
                  "table7_diabetes": "Table 7 Diabetes radius stats",
                  "table7_compas": "Table 7 COMPAS radius stats",
-                 "e3f_adult_103col": "E3f Adult rerun (frozen 103-column layout)"}[exp]
+                 "e3f_adult_103col": "E3f Adult rerun (frozen 103-column layout)",
+                 "e2_smoothgrad_containment": "SmoothGrad noise containment (E2 subset)"}[exp]
         print(f"\n== {title}")
         if "file" in cs:
             got = load(cs["file"])

@@ -1379,6 +1379,41 @@
      "op": "approx"
     }
    ]
+  },
+  "e2_smoothgrad_containment": {
+   "file": "e2_smoothgrad_containment.json",
+   "claims": [
+    {
+     "key": "agg_summary.eta0.9.query_inside_frac_min",
+     "op": "eq",
+     "value": 1.0,
+     "cite": "Sec. V-B: E2 query perturbations at eta<=0.9 remain inside the AIP"
+    },
+    {
+     "key": "agg_summary.eta0.9.noise_inside_frac_mean",
+     "op": "lt",
+     "value": 0.1,
+     "cite": "Sec. V-B: SmoothGrad noise draws essentially never remain inside the AIP"
+    },
+    {
+     "key": "agg_summary.eta0.9.noise_any_flip_frac_mean",
+     "op": "gt",
+     "value": 0.9,
+     "cite": "Sec. V-B: nearly every SmoothGrad noise draw flips at least one unit"
+    },
+    {
+     "key": "agg_summary.eta0.9.noise_unit_flip_frac_mean",
+     "op": "lt",
+     "value": 0.15,
+     "cite": "Sec. V-B: only a small per-draw fraction of units crosses"
+    },
+    {
+     "key": "agg_summary.eta0.9.noise_eps_over_r_median",
+     "op": "gt",
+     "value": 50,
+     "cite": "Sec. V-B: typical noise displacement is two orders of magnitude beyond r(x0)"
+    }
+   ]
   }
  }
 }
