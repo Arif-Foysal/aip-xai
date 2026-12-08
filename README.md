@@ -1,32 +1,39 @@
-# Attribute Invariance Polytope (AIP) - A Benchmark for Analyzing Local Explanation Stability Under Perturbations Where the Logit-Gradient is Constant
+# A Geometric Framework for Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks — Companion Code
 
 This repository contains the source code for the IEEE Access manuscript **"A Geometric Framework for
 Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks"**
+(Access-2026-51377).
 
-For every trained ReLU network and every input, the method computes
+The manuscript introduces the **Attribution Invariance Polytope (AIP)**: for every trained ReLU
+network and every input, the framework computes
 
 - an **attribution vector** — any method's output, plus the exact logit-gradient
   reference,
-- the **Attribution Invariance Polytope (AIP)** — the closed-form cell of the
-  activation-boundary arrangement on which *all* local linear models coincide,
-- the **escape radius** `r(x0)` — the exact distance to the nearest explanation
-  change, from an O(W·n)-memory streaming Jacobian pass, and
+- the **AIP** — the closed-form cell of the activation-boundary arrangement on
+  which *all* local linear models coincide,
+- the **escape radius** `r(x0)` — the exact distance to the nearest activation
+  boundary, from an O(W·n)-memory streaming Jacobian pass, and
 - a certified **local Lipschitz constant** of the attribution on the AIP.
 
-The paper's two headline findings, both reproduced by this package:
+Perturbations confined to the AIP leave the network's local affine representation
+unchanged, so any attribution variation observed inside it is attributable to the
+explainer rather than to the model. The paper's two central results, both reproduced
+by this package:
 
 1. **The certified reference is exact.** The streaming-gradient attribution is
    provably constant on the AIP; the audit recovers Jaccard@3 = 1.00 at every
-   perturbation radius, and the escape radius matches a brute-force boundary
-   search in all 20 synthetic cases.
-2. **Post-hoc explainers are not.** Under AIP-constrained perturbations, LIME
-   and KernelSHAP change their top-3 features at radii two orders of magnitude
-   below the certified escape radius — and confining their sampling regions to
-   the AIP removes most of that instability.
+   AIP-contained perturbation level, and the escape radius matches a brute-force
+   boundary search in all 20 synthetic cases.
+2. **Post-hoc explainers are not.** Under AIP-contained perturbations, LIME and
+   KernelSHAP change their top-3 features, and the paper's controls (Section IV-C)
+   decompose the residual KernelSHAP instability into an estimator component —
+   removable by disabling feature selection and raising the coalition budget — and
+   a definition component, which no budget removes.
 
-`verify.py` re-derives **154 manuscript claims** from freshly executed
-experiments — every number in the paper is checked against a rerun, and
-`python verify.py` alone re-checks the archived results in seconds.
+`verify.py` re-checks **177 manuscript claims** — every number in the paper is
+asserted against the archived result files, with its manuscript location cited
+in the output. 145 claims are encoded in `paper_values.json`; the remainder are
+checked inline by `verify.py` against the same JSONs.
 
 
 ## Quick start
@@ -34,7 +41,7 @@ experiments — every number in the paper is checked against a rerun, and
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python run_all.py            # full suite, then verify.py: expect "154/154 claims passed"
+python run_all.py            # full suite, then verify.py: expect "177/177 claims passed"
 python verify.py             # re-check claims against existing results/*.json
 ```
 
@@ -46,7 +53,7 @@ python experiments/e3f_multiseed_e3c.py && python verify.py e3f_multiseed
 python experiments/e3d_facet_magnitude.py && python verify.py e3d_facet
 ```
 
-`SMOKE=1 python run_all.py` runs a minutes-fast smoke configuration for
+`python run_all.py --smoke` runs a minutes-fast reduced configuration for
 checking the plumbing. Its reduced point counts do not meet the table
 tolerances, so run the full suite for the numbers.
 
@@ -63,7 +70,7 @@ net = ReLUMLP.from_sklearn(mlp)          # any MLPClassifier (or raw weights)
 x0 = X_test[0]
 
 r, info = escape_radius(net, x0, norm="l2")   # exact distance to the nearest
-                                              # explanation change
+                                              # activation boundary
 W, b, signs = aip_constraints(net, x0)        # the AIP as half-spaces:
                                               # P(x0) = {x : signs*(W x + b) >= 0}
 ```
@@ -76,7 +83,7 @@ perturbations or checking containment (`np.all(signs * (W @ x + b) >= 0)`).
 ## Claim verification without a full rerun
 
 The archived `results/*.json` produced by the paper's executed experimental runs ship with
-the repository, so `python verify.py` alone re-checks all 154 claims in
+the repository, so `python verify.py` alone re-checks all 177 claims in
 seconds. Delete `results/` (or run the experiments) to regenerate everything
 from scratch.
 
@@ -86,44 +93,75 @@ from scratch.
 aip_core.py              numpy-only engine: ReLUMLP, streaming Jacobian, AIP,
                          escape radius, Theorems 1-2 machinery
 experiments/
-  e1_synthetic_radius.py E1  radius vs. brute-force oracle (20 nets)
-  e2_adult_stability.py  E2  within-AIP stability + bootstrap CIs (Adult)
+  e1_synthetic_radius.py E1  radius vs. brute-force oracle (20 nets; Fig. 4)
+  e2_adult_stability.py  E2  within-AIP stability + bootstrap CIs (Adult;
+                             Fig. 5, Fig. 6(a))
+  e2_smoothgrad_containment.py  SmoothGrad noise-containment diagnostic (E2)
   e3_mechanisms.py       E3a/b  KernelSHAP definition-vs-estimator controls
-  adult_radii_full.py    escape radii for the full Adult test split (Table 5
-                         Adult column; sigma_bar = mean per-feature std)
-  e3_replication.py      E3c  two-cohort protocol, 4 datasets (Table 6)
+                         (Section IV-C; Fig. 6(b) budget data)
+  adult_radii_full.py    escape radii for the full Adult test split
+                         (Table 7 Adult column; sigma_bar = mean per-feature std)
+  e3_replication.py      E3c  two-cohort protocol, 4 datasets (Table 8)
   e3b_budget_e3c.py      E3b' cross-dataset KernelSHAP budget sweep
   e3d_facet_magnitude.py E3d  polytope extent (t(u)), facet sampling,
                          magnitude-aware metrics, self-noise floors,
                          finite-difference facet check, sigmoid curvature
-  e3e_logit_target_e3c.py E3e logit-target control (rules out the sigmoid)
+  e3e_logit_target_e3c.py E3e logit-target control (Table 5)
   e3e_prob_target_e3c.py E3e  matched probability-target baseline
-  e3f_multiseed_e3c.py   E3f  5-seed replication (stability across retraining)
   e3e_logit_utils.py     shared metrics/logit explainers for E3e
-  misc_metrics.py        runtimes, memory, radius scale, coalition budgets
+  e3f_multiseed_e3c.py   E3f  5-seed replication (Table 6)
+  e3f_multiseed_grad.py  E3f extension: IG and SmoothGrad across seeds
+  e3f_adult_103col.py    Adult 103-column sensitivity check (E3f)
+  lime_selfnoise_500.py  LIME self-noise floor (500 resamples)
+  misc_metrics.py        runtimes, memory, radius scale (Table 7),
+                         coalition budgets
 verify.py                claim checker: every assertion cites its manuscript location
-paper_values.json        the claims with expected values and tolerances
+paper_values.json        the encoded claims with expected values and tolerances
 data/adult_model/        archived Adult MLP bundle (weights, X_test, y_test, radii)
 data/artifacts/          archived models + per-test-point escape radii for all
-                         four datasets (used by E3e/E3f and Table 7)
-data/raw/                the raw CSVs (byte-identical provenance, CHECKSUMS.md5)
+                         four datasets (used by E3e/E3f and Tables 6-8)
+data/raw/                the raw CSVs (byte-identical provenance, CHECKSUMS.md5;
+                         Diabetes = Diabetes 130-US, 20,000-row fixed subsample)
 figures/                 manuscript figure reproducers (figures/run_all.py)
-docs/README.original.md  step-by-step rebuild tutorial (from the pre-release package)
+provenance/              archived one-off verification scripts backing selected
+                         manuscript claims (see provenance/README.md)
 ```
+
+### Figure map
+
+`python figures/run_all.py` regenerates the manuscript figures into
+`../manuscript/figs/`, in compiled-PDF order:
+
+| Paper figure | Script | Content |
+|---|---|---|
+| Fig. 1 | `figures/fig01_method.py` | AIP, escape radius, and activation regions |
+| Fig. 2 | `figures/fig14_audit_flow.py` | AIP-constrained audit data flow |
+| Fig. 3 | `figures/fig12_streaming_jacobian.py` | Streaming escape-radius computation |
+| Fig. 4 | `figures/fig02_e1.py` | E1: streaming vs. brute-force radius |
+| Fig. 5 | `figures/fig09_ci_stability.py` | Bootstrap CIs of mean Jaccard@3 |
+| Fig. 6 | `figures/fig03_e2.py` | E2 stability curves and KernelSHAP budget sweep |
+
+The audit-flow vector graphic (`aip_audit.pdf`, also Fig. 2's companion asset)
+is produced alongside these scripts. Two additional figure scripts,
+`figures/fig13_aip_histograms.py` and `figures/fig11_cohort_design.py`,
+generate diagnostics that are not part of the compiled manuscript's six
+figures.
 
 ## Running the experiments
 
-`run_all.py` executes, in dependency order: E1 → E3c replication → E3b'
-budget sweep → E3e logit target → E3e matched probability baseline → E3f
-multi-seed → E3a/b mechanisms → E2 → runtimes/ budgets, then `verify.py`. Each experiment writes JSON to `results/`; `verify.py` resolves
-every claim against those files and exits 0 only when all pass.
+`run_all.py` executes, in dependency order: E1 → Table 7 Adult radii →
+E3c replication → E3b' budget sweep → E3d → E3e logit target → E3e matched
+probability baseline → E3f multi-seed → E3a/b mechanisms → E2 →
+runtimes/budgets, then `verify.py`. Each experiment writes JSON to `results/`;
+`verify.py` resolves every claim against those files and exits 0 only when all
+pass.
 
 ## Citation
 
 If you use this code for your research, please cite the manuscript:
 
 ```bibtex
-@article{nayem2026benchmark,
+@article{nayem2026geometric,
   title   = {A Geometric Framework for Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks},
   author  = {Nayem, Md. Arif Faysal and Ahmmed, Suman and Ohidujjaman},
   journal = {IEEE Access},

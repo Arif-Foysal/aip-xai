@@ -7,8 +7,8 @@ verbatim; the JSON is the unmodified output of the script's run.
 
 ## kshap_reverification.py / kshap_reverification_results.json
 
-KernelSHAP re-verification battery on the trained Adult model (104 features,
-60 test points, seed 42). Backs:
+KernelSHAP re-verification battery on the trained Adult model (60 test points,
+seed 42). Backs:
 
 - Manuscript Sec. IV-C2, control (ii) "Estimator convergence": from-scratch
   weighted-least-squares KernelSHAP (no feature selection), same in-polytope
