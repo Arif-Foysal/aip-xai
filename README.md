@@ -1,8 +1,8 @@
 # A Geometric Framework for Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks — Companion Code
 
-This repository contains the source code for the IEEE Access manuscript **"A Geometric Framework for
+This repository contains the source code for the manuscript **"A Geometric Framework for
 Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks"**
-(Access-2026-51377).
+(under review, IEEE Access, submission Access-2026-51377).
 
 The manuscript introduces the **Attribution Invariance Polytope (AIP)**: for every trained ReLU
 network and every input, the framework computes
@@ -158,14 +158,14 @@ pass.
 
 ## Citation
 
-If you use this code for your research, please cite the manuscript:
+The manuscript is currently under review. If you use this code for your research,
+please refer to the manuscript:
 
 ```bibtex
-@article{nayem2026geometric,
+@unpublished{nayem2026geometric,
   title   = {A Geometric Framework for Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks},
   author  = {Nayem, Md. Arif Faysal and Ahmmed, Suman and Ohidujjaman},
-  journal = {IEEE Access},
-  year    = {2026},
-  note    = {Access-2026-51377}
+  note    = {Under review, IEEE Access (submission Access-2026-51377)},
+  year    = {2026}
 }
 ```

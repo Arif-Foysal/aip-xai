@@ -1,5 +1,5 @@
 """
-aip_core — core library for the IEEE Access paper's AIP audit package.
+aip_core — core library for the manuscript's AIP audit package.
 
 Dependency-free (numpy-only) engine containing exactly the pieces the
 paper's experiments need:

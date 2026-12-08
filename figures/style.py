@@ -1,4 +1,4 @@
-"""IEEE-Access figure style + save helper for the reproducible package.
+"""Manuscript figure style + save helper for the reproducible package.
 
 Every fig*.py imports setup()/save() from here. PDF/PNG land in the
 manuscript's figs/ directory so `tectonic` picks them up unchanged.

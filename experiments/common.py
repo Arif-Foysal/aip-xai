@@ -1,5 +1,5 @@
 """
-Shared building blocks for the IEEE-Access AIP-audit experiments.
+Shared building blocks for the AIP-audit experiments.
 
 Everything here is a pure function of the inputs (deterministic seeds), so the
 reported numbers are reproducible given the bundled model artifacts and pinned
