@@ -7,10 +7,9 @@ Companion code for the manuscript under review at IEEE Access
 
 Local explanation methods such as LIME, KernelSHAP, Integrated Gradients, and
 SmoothGrad attach an importance score to every input feature of a trained model.
-These scores are expected to be reproducible. A trivially small perturbation of
-the input should not reorder the features that the method reports as most
-important. In practice, feature rankings often change substantially under such
-perturbations, even when the model's prediction remains unchanged.
+Feature rankings produced by these methods can change substantially under small
+input perturbations, even when the model's prediction remains unchanged. This
+raises the question of what such changes mean.
 
 When a ranking changes, two distinct causes are possible. The model's local
 behavior may have changed. In that case the perturbed input crossed a boundary at
@@ -41,9 +40,9 @@ surrounding the point under explanation as the **Attribution Invariance Polytope
 The AIP supplies the audit's control condition. Any perturbation that remains
 inside the circle of radius `r(x0)` is guaranteed not to alter the model's local
 behavior. The network computes the same affine function at every such point.
-Consequently, an explanation method that changes its feature ranking under such a
-perturbation is varying of its own accord. The variation is attributable to the
-method rather than to the model. This geometric property converts explanation
+Consequently, attribution variation observed under such a perturbation cannot
+originate from the model. This separates variation introduced by the explainer
+from shifts in the model's local representation, and converts explanation
 stability from a confounded observation into a controlled measurement.
 
 ## Audit procedure
@@ -77,21 +76,23 @@ stability of sampling-based methods can be measured.
 **The certified reference is exact.** The gradient-based audit recovers identical
 rankings (Jaccard@3 = 1.00) at every perturbation level inside the AIP. The
 computed escape radius matches an independent brute-force boundary search in all
-20 synthetic test cases.
+20 synthetic test cases. The streaming-gradient attribution is therefore a
+certified invariant reference for the audit.
 
 <p align="center">
   <img src="docs/img/fig04_e1_validation.png" alt="Figure 4. Validation of the streaming radius against an independent numerical oracle: left, streaming radius versus oracle with the identity line and a 5 percent band; right, distribution of the relative error, with maximum 19.6 percent." width="640">
 </p>
 <p align="center"><em>Figure 4. Validation of the streaming escape radius against an independent oracle.</em></p>
 
-**Sampling-based explainers are not exact, and the framework identifies why.**
-Under perturbations that provably cannot change the model, LIME and KernelSHAP
-nonetheless change their top-3 features (shaded band in Figure 6(a)). The
-framework's controls trace this instability to identifiable sources. Confining
-LIME's sampling region to the AIP largely removes it. KernelSHAP's residual
-instability decomposes into two components. The estimator component is removed by
-disabling feature selection and raising the sampling budget. The definition
-component is not removed by any budget.
+**Sampling-based explainers exhibit residual variation, and the framework
+identifies its sources.** Under perturbations that provably cannot change the
+model's local behavior, LIME and KernelSHAP change their top-3 features (shaded
+band in Figure 6(a)). The framework's controls trace this instability to
+identifiable sources. Confining LIME's sampling region to the AIP raises or
+maintains its median Jaccard@3. KernelSHAP's residual instability decomposes into
+two components. The estimator component is removed by disabling feature selection
+and raising the sampling budget. The definition component is not removed by any
+budget.
 
 <p align="center">
   <img src="docs/img/fig06_e2_stability.png" alt="Figure 6. Left: mean Jaccard@3 versus normalized perturbation radius on Adult; the streaming gradient holds 1.00 inside the AIP (shaded band) while post-hoc methods do not. Right: KernelSHAP's median relative error with respect to the exact Shapley value decreases with coalition budget and then plateaus." width="640">
@@ -142,14 +143,14 @@ x0 = X_test[0]
 
 r, info = escape_radius(net, x0, norm="l2")   # exact distance to the nearest
                                               # activation boundary
-W, b, signs = aip_constraints(net, x0)        # the AIP as half-spaces:
-                                              # P(x0) = {x : signs*(W x + b) >= 0}
+W, b, signs = aip_constraints(net, x0)        # AIP half-spaces, with signs
+                                              # the active activation pattern
 ```
 
 Every point within `r(x0)` of `x0` provably retains the same logit-gradient
 attribution (Theorems 1–2 in the manuscript). `aip_constraints` returns the
-polytope itself, for sampling certified perturbations or checking containment
-(`np.all(signs * (W @ x + b) >= 0)`).
+polytope as half-spaces `signs * (W @ x + b) >= 0`, for sampling certified
+perturbations or checking containment.
 
 ## Repository contents
 
