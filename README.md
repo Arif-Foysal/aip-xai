@@ -1,38 +1,37 @@
-# A Geometric Framework for Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks: Companion Code
+# A Geometric Framework for Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks
 
-This repository contains the source code for the manuscript **"A Geometric Framework for
-Measuring Feature-Ranking Stability of Local Explanation Methods in Shallow Neural Networks"**
-(under review, IEEE Access, submission Access-2026-51377).
+Companion code for the manuscript under review at IEEE Access
+(submission Access-2026-51377).
 
 ## Motivation
 
 Local explanation methods such as LIME, KernelSHAP, Integrated Gradients, and
 SmoothGrad attach an importance score to every input feature of a trained model.
-These scores are expected to be reproducible: a trivially small perturbation of the
-input should not reorder the features that the method reports as most important.
-In practice, feature rankings often change substantially under such perturbations,
-even when the model's prediction remains unchanged.
+These scores are expected to be reproducible. A trivially small perturbation of
+the input should not reorder the features that the method reports as most
+important. In practice, feature rankings often change substantially under such
+perturbations, even when the model's prediction remains unchanged.
 
 When a ranking changes, two distinct causes are possible. The model's local
-behavior may have changed: the perturbed input crossed a boundary at which a
-neuron's activation switches, so the network computes a different local function.
-Alternatively, the explanation method itself may have varied its output through
-internal randomness, sampling choices, or reference data, while the model remained
-unchanged. Most existing stability evaluations perturb inputs without controlling
-whether the model's local behavior has changed, and therefore cannot distinguish
-these two causes.
+behavior may have changed. In that case the perturbed input crossed a boundary at
+which a neuron's activation switches, so the network computes a different local
+function. Alternatively, the explanation method itself may have varied its output
+through internal randomness, sampling choices, or reference data, while the model
+remained unchanged. Most existing stability evaluations perturb inputs without
+controlling whether the model's local behavior has changed. They therefore cannot
+distinguish these two causes.
 
 This repository implements the framework proposed in the manuscript, which
-separates them by construction.
+separates the two causes by construction.
 
 ## The Attribution Invariance Polytope
 
 A ReLU network partitions its input space into polyhedral regions. Within any one
-region, every neuron's activation state is fixed, and the network provably computes
-a single fixed affine function. The framework designates the region surrounding the
-point under explanation as the **Attribution Invariance Polytope (AIP)**, and the
-distance from that point to the nearest region boundary as the **escape radius**
-`r(x0)`.
+region, every neuron's activation state is fixed. The network provably computes a
+single fixed affine function there. The framework designates the region
+surrounding the point under explanation as the **Attribution Invariance Polytope
+(AIP)**. The distance from that point to the nearest region boundary is the
+**escape radius** `r(x0)`.
 
 <p align="center">
   <img src="docs/img/fig01_method.png" alt="Figure 1. The attribution invariance polytope P(x0) (green dashed polygon) and the escape radius r(x0) (red circle), the largest ball centered at x0 that is guaranteed to remain inside the polytope. Background shading indicates the network's activation regions." width="520">
@@ -41,19 +40,19 @@ distance from that point to the nearest region boundary as the **escape radius**
 
 The AIP supplies the audit's control condition. Any perturbation that remains
 inside the circle of radius `r(x0)` is guaranteed not to alter the model's local
-behavior: the network computes the same affine function at every such point.
-Consequently, if an explanation method changes its feature ranking under a
-perturbation that provably cannot change the model, that variation is attributable
-to the method rather than to the model. This single geometric property converts
-explanation stability from a confounded observation into a controlled measurement.
+behavior. The network computes the same affine function at every such point.
+Consequently, an explanation method that changes its feature ranking under such a
+perturbation is varying of its own accord. The variation is attributable to the
+method rather than to the model. This geometric property converts explanation
+stability from a confounded observation into a controlled measurement.
 
 ## Audit procedure
 
-For each input under audit, the framework computes the escape radius exactly and
+For each input under audit, the framework computes the escape radius exactly. It
 then perturbs the input along random directions scaled to fractions of that
-radius. Each perturbed point is tested for containment in the AIP, and each
+radius. Each perturbed point is tested for containment in the AIP. Each
 explanation method's feature ranking at the perturbed point is compared with its
-ranking at the original point; agreement is quantified by the Jaccard overlap of
+ranking at the original point. Agreement is quantified by the Jaccard overlap of
 the top-3 features.
 
 <p align="center">
@@ -61,10 +60,10 @@ the top-3 features.
 </p>
 <p align="center"><em>Figure 2. Data flow of the AIP-constrained audit.</em></p>
 
-The escape radius is computed in a single streaming pass over the network:
-pre-activations and ReLU masks are propagated forward while the input Jacobian is
-updated layer by layer, accumulating the minimum normalized boundary distance
-without constructing the full polytope. Because the model's gradient is provably
+The escape radius is computed in a single streaming pass over the network.
+Pre-activations and ReLU masks are propagated forward. The input Jacobian is
+updated layer by layer, accumulating the minimum normalized boundary distance.
+The full polytope is never constructed. Because the model's gradient is provably
 constant inside the AIP, it serves as an exact reference against which the
 stability of sampling-based methods can be measured.
 
@@ -76,7 +75,7 @@ stability of sampling-based methods can be measured.
 ## Empirical findings
 
 **The certified reference is exact.** The gradient-based audit recovers identical
-rankings (Jaccard@3 = 1.00) at every perturbation level inside the AIP, and the
+rankings (Jaccard@3 = 1.00) at every perturbation level inside the AIP. The
 computed escape radius matches an independent brute-force boundary search in all
 20 synthetic test cases.
 
@@ -88,19 +87,19 @@ computed escape radius matches an independent brute-force boundary search in all
 **Sampling-based explainers are not exact, and the framework identifies why.**
 Under perturbations that provably cannot change the model, LIME and KernelSHAP
 nonetheless change their top-3 features (shaded band in Figure 6(a)). The
-framework's controls trace this instability to identifiable sources: confining
-LIME's sampling region to the AIP largely removes it, whereas KernelSHAP's
-residual instability decomposes into an estimator component, which is removed by
-disabling feature selection and raising the sampling budget, and a definition
-component, which no budget removes.
+framework's controls trace this instability to identifiable sources. Confining
+LIME's sampling region to the AIP largely removes it. KernelSHAP's residual
+instability decomposes into two components. The estimator component is removed by
+disabling feature selection and raising the sampling budget. The definition
+component is not removed by any budget.
 
 <p align="center">
   <img src="docs/img/fig06_e2_stability.png" alt="Figure 6. Left: mean Jaccard@3 versus normalized perturbation radius on Adult; the streaming gradient holds 1.00 inside the AIP (shaded band) while post-hoc methods do not. Right: KernelSHAP's median relative error with respect to the exact Shapley value decreases with coalition budget and then plateaus." width="640">
 </p>
 <p align="center"><em>Figure 6. Stability under AIP-contained perturbations and the KernelSHAP budget sweep.</em></p>
 
-Every number supporting these statements is machine-checked: `verify.py` re-derives
-**177 claims** from the archived result files, citing the manuscript location of
+Every number supporting these statements is machine-checked. `verify.py` re-derives
+**177 claims** from the archived result files and cites the manuscript location of
 each claim in its output.
 
 ## Quick start
@@ -116,7 +115,7 @@ python run_all.py            # hours: rerun every experiment from scratch,
 python run_all.py --smoke    # minutes: reduced pipeline to check the plumbing
 ```
 
-Individual experiments can be run and verified separately:
+Individual experiments can be run and verified separately.
 
 ```bash
 python experiments/e1_synthetic_radius.py && python verify.py e1
@@ -125,15 +124,15 @@ python experiments/e3d_facet_magnitude.py && python verify.py e3d_facet
 ```
 
 The smoke configuration uses reduced point counts that do not meet the
-manuscript's table tolerances; the full suite should be used for the reported
+manuscript's table tolerances. The full suite should be used for the reported
 numbers. The archived results in `results/` were produced by the manuscript's
-executed runs, so `python verify.py` alone suffices to confirm every claim
+executed runs. `python verify.py` alone therefore suffices to confirm every claim
 without rerunning any experiment.
 
 ## Use as a library
 
 The engine, `aip_core.py`, is numpy-only and independent of any deep-learning
-framework. It operates on any trained scikit-learn MLP:
+framework. It operates on any trained scikit-learn MLP.
 
 ```python
 from aip_core import ReLUMLP, escape_radius, aip_constraints
@@ -148,7 +147,7 @@ W, b, signs = aip_constraints(net, x0)        # the AIP as half-spaces:
 ```
 
 Every point within `r(x0)` of `x0` provably retains the same logit-gradient
-attribution (Theorems 1–2 in the manuscript); `aip_constraints` returns the
+attribution (Theorems 1–2 in the manuscript). `aip_constraints` returns the
 polytope itself, for sampling certified perturbations or checking containment
 (`np.all(signs * (W @ x + b) >= 0)`).
 
@@ -158,7 +157,7 @@ polytope itself, for sampling certified perturbations or checking containment
 |---|---|
 | `aip_core.py` | Engine: network wrapper, streaming Jacobian, AIP half-spaces, exact escape radius |
 | `experiments/` | One script per experiment; each writes a JSON to `results/` (see table below) |
-| `verify.py` | Claim checker: 177 assertions, each citing its manuscript location |
+| `verify.py` | Claim checker with 177 assertions, each citing its manuscript location |
 | `paper_values.json` | The 145 encoded claims with expected values and tolerances |
 | `results/` | Archived outputs of the manuscript's executed runs |
 | `data/` | Archived trained models, per-input escape radii, and raw CSVs with checksums |
@@ -185,16 +184,17 @@ polytope itself, for sampling certified perturbations or checking containment
 | `adult_radii_full.py` | E1 support | Escape radii for the full Adult test split (Table 7) |
 | `misc_metrics.py` | Supporting | Runtimes, memory, radius scale, coalition budgets |
 
-Supporting modules: `experiments/common.py` (shared explainers and metrics) and
-`experiments/e3e_logit_utils.py` (shared E3e utilities). The `figures/` directory
-additionally contains `fig13_aip_histograms.py` and `fig11_cohort_design.py`,
-which produce diagnostic plots that are not part of the manuscript's six figures.
-Running `python figures/run_all.py` regenerates all six manuscript figures.
+Supporting modules are `experiments/common.py` (shared explainers and metrics)
+and `experiments/e3e_logit_utils.py` (shared E3e utilities). The `figures/`
+directory additionally contains `fig13_aip_histograms.py` and
+`fig11_cohort_design.py`, which produce diagnostic plots outside the manuscript's
+six figures. Running `python figures/run_all.py` regenerates all six manuscript
+figures.
 
 ## Citation
 
 The manuscript is currently under review. If you use this code for your research,
-please refer to the manuscript:
+please refer to the manuscript.
 
 ```bibtex
 @unpublished{nayem2026geometric,
