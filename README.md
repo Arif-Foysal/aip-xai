@@ -170,23 +170,14 @@ polytope itself, for sampling certified perturbations or checking containment
 Supporting modules: `experiments/common.py` (shared explainers and metrics),
 `experiments/e3e_logit_utils.py` (shared E3e utilities).
 
-### Figures
-
-`python figures/run_all.py` regenerates all six manuscript figures into
-`../manuscript/figs/`:
-
-| Paper figure | Script | Content |
-|---|---|---|
-| Fig. 1 | `figures/fig01_method.py` | AIP, escape radius, and activation regions |
-| Fig. 2 | `figures/fig14_audit_flow.py` | Audit data flow |
-| Fig. 3 | `figures/fig12_streaming_jacobian.py` | Streaming escape-radius computation |
-| Fig. 4 | `figures/fig02_e1.py` | Streaming vs. brute-force radius |
-| Fig. 5 | `figures/fig09_ci_stability.py` | Bootstrap confidence intervals |
-| Fig. 6 | `figures/fig03_e2.py` | Stability curves and KernelSHAP budget sweep |
-
 Two further scripts, `figures/fig13_aip_histograms.py` and
 `figures/fig11_cohort_design.py`, produce diagnostic plots that are not part of
 the manuscript's six figures.
+
+`python figures/run_all.py` regenerates all six manuscript figures into
+`../manuscript/figs/`; the five figures embedded earlier in this README are
+produced by `fig01_method.py`, `fig14_audit_flow.py`,
+`fig12_streaming_jacobian.py`, `fig02_e1.py`, and `fig03_e2.py`.
 
 ## Citation
 
