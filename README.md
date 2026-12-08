@@ -47,7 +47,8 @@ stability from a confounded observation into a controlled measurement.
 
 ## Audit procedure
 
-For each input under audit, the framework computes the escape radius exactly. It
+For each input under audit, the framework computes the escape radius in closed
+form. It
 then perturbs the input along random directions scaled to fractions of that
 radius. Each perturbed point is tested for containment in the AIP. Each
 explanation method's feature ranking at the perturbed point is compared with its
@@ -63,7 +64,7 @@ The escape radius is computed in a single streaming pass over the network.
 Pre-activations and ReLU masks are propagated forward. The input Jacobian is
 updated layer by layer, accumulating the minimum normalized boundary distance.
 The full polytope is never constructed. Because the model's gradient is provably
-constant inside the AIP, it serves as an exact reference against which the
+constant inside the AIP, it serves as an invariant reference against which the
 stability of sampling-based methods can be measured.
 
 <p align="center">
@@ -73,11 +74,11 @@ stability of sampling-based methods can be measured.
 
 ## Empirical findings
 
-**The certified reference is exact.** The gradient-based audit recovers identical
-rankings (Jaccard@3 = 1.00) at every perturbation level inside the AIP. The
-computed escape radius matches an independent brute-force boundary search in all
-20 synthetic test cases. The streaming-gradient attribution is therefore a
-certified invariant reference for the audit.
+**The gradient reference is invariant.** The gradient-based audit recovers
+identical rankings (Jaccard@3 = 1.00) at every perturbation level inside the AIP.
+The computed escape radius matches an independent brute-force boundary search in
+all 20 synthetic test cases. The streaming-gradient attribution therefore serves
+as an invariant reference for the audit.
 
 <p align="center">
   <img src="docs/img/fig04_e1_validation.png" alt="Figure 4. Validation of the streaming radius against an independent numerical oracle: left, streaming radius versus oracle with the identity line and a 5 percent band; right, distribution of the relative error, with maximum 19.6 percent." width="640">
@@ -95,7 +96,7 @@ and raising the sampling budget. The definition component is not removed by any
 budget.
 
 <p align="center">
-  <img src="docs/img/fig06_e2_stability.png" alt="Figure 6. Left: mean Jaccard@3 versus normalized perturbation radius on Adult; the streaming gradient holds 1.00 inside the AIP (shaded band) while post-hoc methods do not. Right: KernelSHAP's median relative error with respect to the exact Shapley value decreases with coalition budget and then plateaus." width="640">
+  <img src="docs/img/fig06_e2_stability.png" alt="Figure 6. Left: mean Jaccard@3 versus normalized perturbation radius on Adult; the streaming gradient holds 1.00 inside the AIP (shaded band) while post-hoc methods do not. Right: KernelSHAP's median relative error with respect to the closed-form Shapley value decreases with coalition budget and then plateaus." width="640">
 </p>
 <p align="center"><em>Figure 6. Stability under AIP-contained perturbations and the KernelSHAP budget sweep.</em></p>
 
@@ -141,7 +142,7 @@ from aip_core import ReLUMLP, escape_radius, aip_constraints
 net = ReLUMLP.from_sklearn(mlp)          # any MLPClassifier (or raw weights)
 x0 = X_test[0]
 
-r, info = escape_radius(net, x0, norm="l2")   # exact distance to the nearest
+r, info = escape_radius(net, x0, norm="l2")   # distance to the nearest
                                               # activation boundary
 W, b, signs = aip_constraints(net, x0)        # AIP half-spaces, with signs
                                               # the active activation pattern
@@ -149,14 +150,14 @@ W, b, signs = aip_constraints(net, x0)        # AIP half-spaces, with signs
 
 Every point within `r(x0)` of `x0` provably retains the same logit-gradient
 attribution (Theorems 1–2 in the manuscript). `aip_constraints` returns the
-polytope as half-spaces `signs * (W @ x + b) >= 0`, for sampling certified
-perturbations or checking containment.
+polytope as half-spaces `signs * (W @ x + b) >= 0`, for sampling perturbations
+within the polytope or checking containment.
 
 ## Repository contents
 
 | Path | Description |
 |---|---|
-| `aip_core.py` | Engine: network wrapper, streaming Jacobian, AIP half-spaces, exact escape radius |
+| `aip_core.py` | Engine: network wrapper, streaming Jacobian, AIP half-spaces, escape radius |
 | `experiments/` | One script per experiment; each writes a JSON to `results/` (see table below) |
 | `verify.py` | Claim checker with 177 assertions, each citing its manuscript location |
 | `paper_values.json` | The 145 encoded claims with expected values and tolerances |
